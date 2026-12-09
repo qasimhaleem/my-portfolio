@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Clock } from "lucide-react";
 import { BLOG_POSTS, PROFILE } from "@/data/portfolio";
+import { BrandLogo } from "@/components/portfolio/BrandLogo";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
@@ -68,9 +69,7 @@ export default async function BlogArticlePage({
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--outline)]">
           <div className="flex items-center gap-2.5 text-xs">
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#4F46E5] to-[#1FB5FF] text-white font-tech font-bold flex items-center justify-center">
-              {PROFILE.initials}
-            </span>
+            <BrandLogo size={34} className="rounded-lg" />
             <div>
               <p className="font-bold text-[var(--ink)]">{PROFILE.name}</p>
               <p className="font-tech text-[11px] text-[var(--ink-muted)]">{PROFILE.role}</p>

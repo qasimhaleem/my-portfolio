@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { PROFILE } from "@/data/portfolio";
+import { BrandLogo } from "./BrandLogo";
 
 export function SplashScreen() {
   const [visible, setVisible] = useState(true);
@@ -18,10 +19,12 @@ export function SplashScreen() {
     try {
       const seen = sessionStorage.getItem("mq-spl-seen") === "1";
       if (seen) {
-        setVisible(false);
         html.classList.remove("spl-lock");
-        window.dispatchEvent(new CustomEvent("splash:done"));
-        return;
+        const skipRaf = requestAnimationFrame(() => {
+          setVisible(false);
+          window.dispatchEvent(new CustomEvent("splash:done"));
+        });
+        return () => cancelAnimationFrame(skipRaf);
       }
       sessionStorage.setItem("mq-spl-seen", "1");
     } catch {
@@ -300,11 +303,12 @@ export function SplashScreen() {
           leaving ? "scale-95 opacity-0" : "scale-100 opacity-100"
         }`}
       >
-        <div className="relative flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-[#4F46E5] to-[#1FB5FF] shadow-[0_0_55px_rgba(79,70,229,0.55)]">
-          <span className="font-tech text-2xl font-bold tracking-wider text-white">
-            {PROFILE.initials}
-          </span>
-          <span className="absolute -inset-2 rounded-3xl border border-[#C3C0FF]/30 animate-pulse" />
+        <div className="relative flex items-center justify-center">
+          <BrandLogo
+            size={84}
+            className="rounded-[24px] shadow-[0_0_55px_rgba(79,70,229,0.55)]"
+          />
+          <span className="absolute -inset-2 rounded-[28px] border border-[#C3C0FF]/30 animate-pulse" />
         </div>
         <div className="space-y-1.5">
           <p className="font-editorial text-3xl sm:text-4xl font-semibold tracking-tight text-white">

@@ -1,10 +1,18 @@
 {
-  "name": "Muhammad Qasim — Digital Product & Software Engineer",
+  "name": "Muhammad Qasim — Software Engineer",
   "short_name": "QASiM",
   "description": "Software Engineer crafting custom web platforms, multi-provider global checkouts, live travel portals, real-time marketplaces, and intelligent customer experiences.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#13121b",
-  "theme_color": "#4f46e5"
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/brand/qasim-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

@@ -18,14 +18,20 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
+    let rafId = 0;
     try {
       const saved = localStorage.getItem("mq-theme") as Theme | null;
       const initial: Theme = saved === "light" ? "light" : "dark";
-      setTheme(initial);
       document.documentElement.classList.toggle("dark", initial === "dark");
+      if (initial !== "dark") {
+        rafId = requestAnimationFrame(() => setTheme(initial));
+      }
     } catch {
       document.documentElement.classList.add("dark");
     }
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const toggleTheme = () => {

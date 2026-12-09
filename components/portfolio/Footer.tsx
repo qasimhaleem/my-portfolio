@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Download, Mail, Phone } from "lucide-react";
 import { InteractiveWordmark } from "./InteractiveWordmark";
+import { BrandLogo } from "./BrandLogo";
 import { PROFILE, PROJECTS } from "@/data/portfolio";
 
 export function Footer() {
@@ -14,9 +15,7 @@ export function Footer() {
           {/* Brand Summary */}
           <div className="md:col-span-5 space-y-4">
             <div className="inline-flex items-center gap-3">
-              <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#1FB5FF] text-white inline-flex items-center justify-center font-tech text-sm font-bold shadow-[0_0_24px_rgba(79,70,229,0.35)]">
-                {PROFILE.initials}
-              </span>
+              <BrandLogo size={42} className="rounded-xl shadow-[0_6px_22px_rgba(79,70,229,0.35)]" />
               <div>
                 <p className="font-bold text-base text-[var(--ink)]">{PROFILE.name}</p>
                 <p className="font-tech text-xs text-[var(--primary)]">{PROFILE.role}</p>
