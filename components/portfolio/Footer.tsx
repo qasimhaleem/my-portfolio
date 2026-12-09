@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, Download, Mail, Phone, Sparkles } from "lucide-react";
+import { ArrowUpRight, Download, Mail, Phone } from "lucide-react";
 import { InteractiveWordmark } from "./InteractiveWordmark";
 import { PROFILE, PROJECTS } from "@/data/portfolio";
 
@@ -35,14 +35,13 @@ export function Footer() {
                 <Download className="w-3.5 h-3.5" />
                 Download CV (PDF)
               </a>
-              <button
-                type="button"
-                onClick={() => window.__openAiAgent?.()}
+              <Link
+                href="/contact"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[var(--outline)] bg-[var(--surface)] text-xs font-semibold text-[var(--ink)] hover:border-[var(--cyan)] transition-colors"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[var(--cyan)]" />
-                Ask Qasim AI
-              </button>
+                Book a Call
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--cyan)]" />
+              </Link>
             </div>
           </div>
 

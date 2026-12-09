@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Download, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
 import {
+  ADDITIONAL_WORK,
   CERTIFICATIONS,
   EDUCATION,
   EXPERIENCES,
@@ -121,7 +122,7 @@ export default function ResumePage() {
             Production &amp; Client Projects
           </h3>
           <div className="space-y-4">
-            {PROJECTS.slice(0, 6).map((p) => (
+            {PROJECTS.map((p) => (
               <div key={p.slug} className="space-y-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <Link
@@ -130,9 +131,20 @@ export default function ResumePage() {
                   >
                     {p.title} — {p.subtitle}
                   </Link>
-                  <span className="font-tech text-[11px] text-[var(--emerald)]">
-                    {p.impactMetric}
-                  </span>
+                  <div className="flex items-center gap-3 font-tech text-[11px]">
+                    {p.liveUrl && (
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 text-[var(--cyan)] hover:underline"
+                      >
+                        Live App
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    )}
+                    <span className="text-[var(--emerald)]">{p.impactMetric}</span>
+                  </div>
                 </div>
                 <p className="text-xs sm:text-sm text-[var(--ink-muted)]">{p.summary}</p>
                 <p className="font-tech text-[11px] text-[var(--ink-muted)]">
@@ -141,6 +153,28 @@ export default function ResumePage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Additional Selected Work */}
+        <section className="space-y-3 pt-4 border-t border-[var(--outline)]">
+          <h3 className="font-tech text-xs uppercase tracking-[0.18em] text-[var(--primary)]">
+            Additional Engineering Work
+          </h3>
+          <ul className="space-y-2 text-xs sm:text-sm text-[var(--ink-muted)]">
+            {ADDITIONAL_WORK.map((w) => (
+              <li key={w.title}>
+                <strong className="text-[var(--ink)]">{w.title}:</strong> {w.summary}{" "}
+                <a
+                  href={w.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--primary)] font-semibold hover:underline"
+                >
+                  ({w.linkLabel})
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Education & Certifications */}

@@ -10,7 +10,6 @@ declare global {
   interface Window {
     __lenis?: Lenis | null;
     __open3DDemo?: () => void;
-    __openAiAgent?: (prefill?: string) => void;
   }
 }
 

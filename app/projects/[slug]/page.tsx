@@ -81,9 +81,31 @@ export default async function ProjectDetailPage({
         </div>
 
         <div className="flex flex-wrap gap-3 pt-2">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-sheen inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold shadow-[0_0_24px_rgba(79,70,229,0.4)]"
+            >
+              Open Live Platform
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          )}
+          {project.sourceUrl && (
+            <a
+              href={project.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--outline)] bg-[var(--surface)] text-xs font-bold text-[var(--ink)] hover:border-[var(--primary)]"
+            >
+              View Project Source
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          )}
           <Link
             href="/contact"
-            className="btn-sheen inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--outline)] bg-[var(--surface)] text-xs font-bold text-[var(--ink)] hover:border-[var(--cyan)]"
           >
             Build Something Similar
             <ArrowUpRight className="w-3.5 h-3.5" />

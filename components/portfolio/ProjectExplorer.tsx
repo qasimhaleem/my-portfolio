@@ -117,13 +117,26 @@ export function ProjectExplorer() {
                   <span className="font-tech text-[11px] font-semibold text-[var(--emerald)]">
                     {project.impactMetric}
                   </span>
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[var(--primary)] hover:underline"
-                  >
-                    View Case Study
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <div className="flex items-center gap-3.5">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[var(--cyan)] hover:underline"
+                      >
+                        Live App
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[var(--primary)] hover:underline"
+                    >
+                      Case Study
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </article>

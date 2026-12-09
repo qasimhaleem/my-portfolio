@@ -20,7 +20,7 @@ import {
   SKILL_GROUPS,
 } from "@/data/portfolio";
 import { OrbitalShowcase } from "@/components/portfolio/OrbitalShowcase";
-import { AskAiButton, Launch3DButton } from "@/components/portfolio/Launch3DButton";
+import { Launch3DButton } from "@/components/portfolio/Launch3DButton";
 import { RecognitionSection } from "@/components/portfolio/RecognitionDialog";
 import { SpotlightCard } from "@/components/portfolio/SpotlightCard";
 
@@ -71,7 +71,7 @@ export default function HomePage() {
                 "Live Travel & Booking Portals",
                 "Real-Time Marketplaces",
                 "Interactive 3D Experiences",
-                "AI Chat & Voice Assistants",
+                "Smart Business Automation",
               ].map((chip) => (
                 <span
                   key={chip}
@@ -247,17 +247,32 @@ export default function HomePage() {
                     ))}
                   </div>
                   <div className="pt-3 border-t border-[var(--outline)] flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-4">
+                      {heroProject.liveUrl && (
+                        <a
+                          href={heroProject.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--cyan)] hover:underline"
+                        >
+                          Live App
+                          <ArrowUpRight className="w-4 h-4" />
+                        </a>
+                      )}
+                      <Link
+                        href={`/projects/${heroProject.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--primary)] hover:underline"
+                      >
+                        Read Full Case Study
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Link>
+                    </div>
                     <Link
-                      href={`/projects/${heroProject.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--primary)] hover:underline"
+                      href="/contact"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors"
                     >
-                      Read Full Case Study
-                      <ArrowUpRight className="w-4 h-4" />
+                      Request Similar Build →
                     </Link>
-                    <AskAiButton
-                      prefill="Tell me about AeroDesk features and business impact"
-                      label="Ask AI about AeroDesk"
-                    />
                   </div>
                 </div>
               </div>
@@ -315,13 +330,26 @@ export default function HomePage() {
                         <span className="font-tech text-[11px] font-semibold text-[var(--emerald)]">
                           {p.impactMetric}
                         </span>
-                        <Link
-                          href={`/projects/${p.slug}`}
-                          className="inline-flex items-center gap-1 text-xs font-bold text-[var(--primary)] hover:underline shrink-0"
-                        >
-                          Case Study
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </Link>
+                        <div className="flex items-center gap-3 shrink-0">
+                          {p.liveUrl && (
+                            <a
+                              href={p.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-bold text-[var(--cyan)] hover:underline"
+                            >
+                              Live
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                          <Link
+                            href={`/projects/${p.slug}`}
+                            className="inline-flex items-center gap-1 text-xs font-bold text-[var(--primary)] hover:underline"
+                          >
+                            Case Study
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </SpotlightCard>
@@ -701,7 +729,12 @@ export default function HomePage() {
               <span>Book a Call or Request Estimate</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
-            <AskAiButton prefill="How can I hire Muhammad Qasim?" label="Chat with Qasim AI" />
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-6 py-4 rounded-xl border border-[var(--outline)] bg-[var(--surface)] text-sm font-bold text-[var(--ink)] hover:border-[var(--primary)] transition-colors"
+            >
+              View Services
+            </Link>
           </div>
         </div>
       </section>

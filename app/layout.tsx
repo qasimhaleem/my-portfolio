@@ -8,7 +8,6 @@ import { SmoothScrollProvider } from "@/components/portfolio/SmoothScrollProvide
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Footer } from "@/components/portfolio/Footer";
 import { Showcase3DModal } from "@/components/portfolio/Showcase3DModal";
-import { AiAssistant } from "@/components/portfolio/AiAssistant";
 import { PageTransition } from "@/components/portfolio/PageTransition";
 
 const yrsa = Yrsa({
@@ -138,7 +137,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </main>
             <Footer />
             <Showcase3DModal />
-            <AiAssistant />
           </SmoothScrollProvider>
         </ThemeProvider>
       </body>

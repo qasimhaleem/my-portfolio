@@ -86,8 +86,9 @@ nav button:hover{border-color:var(--cyan);background:rgba(79,70,229,.25)}
     <h2 class="serif" id="fName"></h2>
     <p id="fDesc"></p>
     <div class="tags mono" id="fTags"></div>
-    <div class="acts">
-      <button class="btn-p" id="fOpen" type="button">Open Case Study →</button>
+    <div className="acts">
+      <a class="btn-p" id="fLive" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Open Live App ↗</a>
+      <button class="btn-g" id="fOpen" type="button">Case Study →</button>
       <button class="btn-g" id="fPrev" type="button">← Prev</button>
       <button class="btn-g" id="fNext" type="button">Next →</button>
       <button class="btn-g" id="fBack" type="button">Back to 3D</button>
@@ -101,14 +102,14 @@ nav button:hover{border-color:var(--cyan);background:rgba(79,70,229,.25)}
 <script>
 (() => {
   const S = [
-    { slug:'aerodesk-b2b-travel-portal', n:'AeroDesk', cat:'B2B Aviation Portal · 2026', d:'Live multi-cabin flight booking, instant e-ticket issuance, interactive aircraft seat maps, live camera passport scanning, and agency financial analytics.', tags:['Live Flight Search','Seat Maps','Passport Scanner','Analytics'], bg:'#0e1730', fg:'#e8f0ff', ac:'#1fb5ff', art:'flight' },
-    { slug:'atv-roatan-multi-gateway-commerce', n:'ATV Roatan', cat:'Global Travel Commerce · 2026', d:'High-conversion tour booking checkout uniting three international payment providers with tamper-proof pricing, flexible Pay-Later holds, and a 12-module operations console.', tags:['Multi-Provider Checkout','Fraud Safety','Gift Cards','Operations'], bg:'#191336', fg:'#f1efff', ac:'#8b5cff', art:'pay' },
-    { slug:'kissanmandi-realtime-auction-exchange', n:'KissanMandi', cat:'Real-Time AgriTech · 2026', d:'Zero-commission agricultural trading exchange across 25+ districts with live produce auction rooms, location-based discovery, and bilingual English & Urdu support.', tags:['Live Auctions','25+ Districts','Location Search','English & Urdu'], bg:'#09241e', fg:'#e8fff7', ac:'#10b981', art:'live' },
-    { slug:'numetrical-uk-property-platform', n:'Numetrical UK', cat:'Commercial Property Platform · 2026', d:'Northern England commercial trades platform featuring 6 dedicated service landing pages, 10 regional case studies, moderated client reviews, and local search visibility.', tags:['Service Pages','10 Case Studies','Local Search','Instant Leads'], bg:'#24180b', fg:'#fff5e8', ac:'#f59e0b', art:'seo' },
-    { slug:'khadija-boutique-fashion-commerce', n:'Khadija Boutique', cat:'Editorial E-Commerce · 2026', d:'9-view luxury fashion storefront tailored for Pakistan with instant product search, slide-out shopping bag, bank receipt verification, and Cash on Delivery.', tags:['9 Store Views','Bank Verification','Cash on Delivery','Inventory'], bg:'#2a0e22', fg:'#fff0f7', ac:'#ec4899', art:'shop' },
-    { slug:'qayam-hostel-discovery-platform', n:'Qayam', cat:'Regional Housing Portal · 2026', d:'Zero-commission hostel discovery and warden management portal with neighborhood map exploration, verified owner portals, and direct Call & WhatsApp contact.', tags:['Map Discovery','Verified Wardens','Zero Commission','Direct Contact'], bg:'#0b1e29', fg:'#e7f9ff', ac:'#06b6d4', art:'map' },
-    { slug:'findit-lost-and-found-platform', n:'FINDiT', cat:'Grade A+ National Capstone · 2026', d:'Community lost-and-found recovery platform with instant photo uploads, smart search, automated user trust scores, and direct finder messaging.', tags:['Photo Uploads','Smart Search','Trust Scores','Abuse Safety'], bg:'#1b1433', fg:'#f3f0ff', ac:'#6366f1', art:'shield' },
-    { slug:'smart-ai-assistant', n:'Smart AI Assistant', cat:'Conversational AI App · 2026', d:'Context-aware conversational AI experience with smooth cross-device continuity, app-like mobile feel, and secure private routing.', tags:['Natural Chat','Context Memory','Mobile First','Private Routing'], bg:'#091826', fg:'#e9f7ff', ac:'#38bdf8', art:'ai' }
+    { slug:'aerodesk-b2b-travel-portal', live:'https://aerodesk.wasmer.app/', n:'AeroDesk', cat:'B2B Aviation Portal · 2026', d:'Live multi-cabin flight booking, instant e-ticket issuance, interactive aircraft seat maps, live camera passport scanning, and agency financial analytics.', tags:['Live Flight Search','Seat Maps','Passport Scanner','Analytics'], bg:'#0e1730', fg:'#e8f0ff', ac:'#1fb5ff', art:'flight' },
+    { slug:'atv-roatan-multi-gateway-commerce', live:'https://atvroatan.com/', n:'ATV Roatan', cat:'Global Travel Commerce · 2026', d:'High-conversion tour booking checkout uniting three international payment providers with tamper-proof pricing, flexible Pay-Later holds, and a 12-module operations console.', tags:['Multi-Provider Checkout','Fraud Safety','Gift Cards','Operations'], bg:'#191336', fg:'#f1efff', ac:'#8b5cff', art:'pay' },
+    { slug:'kissanmandi-realtime-auction-exchange', live:'https://kissanmandi-tawny.vercel.app/', n:'KissanMandi', cat:'Real-Time AgriTech · 2026', d:'Zero-commission agricultural trading exchange across 25+ districts with live produce auction rooms, location-based discovery, and bilingual English & Urdu support.', tags:['Live Auctions','25+ Districts','Location Search','English & Urdu'], bg:'#09241e', fg:'#e8fff7', ac:'#10b981', art:'live' },
+    { slug:'numetrical-uk-property-platform', live:'https://numetricalpropertyservices.co.uk/', n:'Numetrical UK', cat:'Commercial Property Platform · 2026', d:'Northern England commercial trades platform featuring 6 dedicated service landing pages, 10 regional case studies, moderated client reviews, and local search visibility.', tags:['Service Pages','10 Case Studies','Local Search','Instant Leads'], bg:'#24180b', fg:'#fff5e8', ac:'#f59e0b', art:'seo' },
+    { slug:'khadija-boutique-fashion-commerce', live:'', n:'Khadija Boutique', cat:'Editorial E-Commerce · 2026', d:'9-view luxury fashion storefront tailored for Pakistan with instant product search, slide-out shopping bag, bank receipt verification, and Cash on Delivery.', tags:['9 Store Views','Bank Verification','Cash on Delivery','Inventory'], bg:'#2a0e22', fg:'#fff0f7', ac:'#ec4899', art:'shop' },
+    { slug:'qayam-hostel-discovery-platform', live:'https://qayam.site/', n:'Qayam', cat:'Regional Housing Portal · 2026', d:'Zero-commission hostel discovery and warden management portal with neighborhood map exploration, verified owner portals, and direct Call & WhatsApp contact.', tags:['Map Discovery','Verified Wardens','Zero Commission','Direct Contact'], bg:'#0b1e29', fg:'#e7f9ff', ac:'#06b6d4', art:'map' },
+    { slug:'findit-lost-and-found-platform', live:'https://find-it-sandy-one.vercel.app/', n:'FINDiT', cat:'Grade A+ National Capstone · 2026', d:'Community lost-and-found recovery platform with instant photo uploads, smart search, automated user trust scores, and direct finder messaging.', tags:['Photo Uploads','Smart Search','Trust Scores','Abuse Safety'], bg:'#1b1433', fg:'#f3f0ff', ac:'#6366f1', art:'shield' },
+    { slug:'smart-ai-assistant', live:'https://ai-chat-bot-eight-xi.vercel.app/', n:'AI Chatbot', cat:'Conversational AI App · 2026', d:'Context-aware conversational AI experience with smooth cross-device continuity, app-like mobile feel, and secure private routing.', tags:['Natural Chat','Context Memory','Mobile First','Private Routing'], bg:'#091826', fg:'#e9f7ff', ac:'#38bdf8', art:'ai' }
   ];
 
   const $ = id => document.getElementById(id);
@@ -299,6 +300,9 @@ nav button:hover{border-color:var(--cyan);background:rgba(79,70,229,.25)}
     $('fName').textContent = item.n;
     $('fDesc').textContent = item.d;
     $('fTags').innerHTML = item.tags.map(t => `<span>${t}</span>`).join('');
+    const liveBtn = $('fLive');
+    if (item.live) { liveBtn.href = item.live; liveBtn.style.display = 'inline-block'; }
+    else { liveBtn.style.display = 'none'; }
     focusEl.classList.add('on');
     focusEl.setAttribute('aria-hidden', 'false');
   }

@@ -405,26 +405,6 @@ body {
   animation: orbit-cw 38s linear infinite;
 }
 
-/* ============================================================================
-   VOICE ASSISTANT LIVE AUDIO ORB
-   ============================================================================ */
-@keyframes orb-pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.45), 0 0 42px rgba(31, 181, 255, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 18px rgba(79, 70, 229, 0), 0 0 70px rgba(31, 181, 255, 0.65);
-  }
-}
-
-.voice-orb {
-  --lv: 0;
-  transform: scale(calc(1 + var(--lv) * 0.24));
-  transition: transform 90ms linear;
-  animation: orb-pulse 2.2s ease-in-out infinite;
-}
-
 /* Native <dialog> backdrop polish */
 dialog::backdrop {
   background: rgba(8, 8, 14, 0.68);
@@ -465,7 +445,6 @@ dialog::backdrop {
   .orbit-ring-1 .orbit-counter,
   .orbit-ring-2,
   .orbit-ring-2 .orbit-counter,
-  .voice-orb,
   .page-enter,
   .skeleton-shimmer {
     animation: none !important;

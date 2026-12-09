@@ -4,7 +4,6 @@ import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { ENGAGEMENT_PACKAGES, PROCESS_STEPS, SERVICE_PILLARS } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/portfolio/SpotlightCard";
 import { FaqAccordion } from "@/components/portfolio/FaqAccordion";
-import { AskAiButton } from "@/components/portfolio/Launch3DButton";
 
 export const metadata: Metadata = {
   title: "Services & Packages",
@@ -183,14 +182,17 @@ export default function ServicesPage() {
             Frequently asked questions.
           </h2>
           <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
-            Have a specific question about payments, timelines, or project scope? Ask directly or
-            chat with Qasim AI.
+            Have a specific question about payments, timelines, or project scope? Send a quick
+            message and get a clear reply within one working day.
           </p>
           <div className="pt-2">
-            <AskAiButton
-              prefill="How do timelines and scope work for a new web platform?"
-              label="Ask Qasim AI"
-            />
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[var(--outline)] bg-[var(--surface-low)] text-sm font-bold text-[var(--ink)] hover:border-[var(--primary)] transition-colors"
+            >
+              Ask a Question
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
         <div className="lg:col-span-8" data-r="">
