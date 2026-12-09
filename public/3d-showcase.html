@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Qasim — 3D Interactive Project Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yrsa:wght@500;600;700&family=Lato:wght@300;400;700&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a12;--ink:#ece9f8;--dim:rgba(236,233,248,.66);--accent:#4f46e5;--cyan:#1fb5ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lato,system-ui,sans-serif;overflow-x:clip}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+.serif{font-family:"Yrsa",Georgia,serif;font-weight:600}
+.mono{font-family:"Red Hat Mono",monospace}
+#stage{position:fixed;inset:0;z-index:0}
+#stage canvas{display:block;width:100%;height:100%}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 42%,rgba(5,5,10,.78) 100%)}
+#gate{position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;background:rgba(11,10,18,.84);backdrop-filter:blur(8px);cursor:pointer;transition:opacity .9s ease,visibility .9s;padding:24px}
+#gate.gone{opacity:0;visibility:hidden;pointer-events:none}
+#gate h1{font-size:clamp(44px,8vw,112px);line-height:.95;margin:.08em 0 .15em;letter-spacing:-.02em}
+#gate p{font-size:clamp(16px,1.5vw,20px);color:var(--dim);margin:0 0 26px}
+.bar{width:min(320px,70vw);height:2px;background:rgba(236,233,248,.16);margin:0 auto}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--cyan));transition:width .35s}
+header{position:fixed;top:0;left:0;right:0;z-index:12;display:flex;justify-content:space-between;align-items:center;padding:18px max(3vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo .mk{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;font-size:12px;color:#fff}
+nav{display:flex;gap:18px;align-items:center;font-size:14px}
+nav button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(195,192,255,.22);background:rgba(27,27,36,.65);backdrop-filter:blur(10px);transition:border-color .2s,background .2s}
+nav button:hover{border-color:var(--cyan);background:rgba(79,70,229,.25)}
+.ov{position:fixed;z-index:6;pointer-events:none;transition:opacity .55s}
+#hero{left:max(3vw,18px);bottom:42px;max-width:540px}
+#hero h1{font-size:clamp(44px,6.5vw,86px);line-height:.95;margin:0 0 10px}
+#hero p{font-size:17px;color:var(--dim);margin:0}
+#scrollHint{right:max(3vw,18px);bottom:42px;text-align:right;font-size:13px;color:var(--dim)}
+#scrollHint span{display:block;width:1px;height:62px;background:linear-gradient(var(--cyan),transparent);margin:12px 0 0 auto;animation:drip 2.1s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+#tip{position:fixed;z-index:8;pointer-events:none;display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .2s;transform:translate(-50%,-145%);white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgba(19,18,27,.88);border:1px solid rgba(195,192,255,.28)}
+#tip b{font-family:"Yrsa",serif;font-size:22px;font-weight:600}
+#tip span{font-size:12px;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}
+#focus{position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding:96px max(5vw,20px) 48px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;background:linear-gradient(90deg,rgba(11,10,18,.92) 0%,rgba(11,10,18,.72) 52%,rgba(11,10,18,.28) 100%)}
+#focus.on{opacity:1;visibility:visible}
+.fc{max-width:540px}
+.fc .cat{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);margin-bottom:8px;display:block}
+.fc h2{font-size:clamp(36px,4.8vw,64px);line-height:1;margin:0 0 14px}
+.fc p{font-size:17px;color:var(--dim);margin:0 0 18px}
+.fc .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.fc .tags span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(195,192,255,.22);background:rgba(31,31,40,.8);color:#c3c0ff}
+.fc .acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn-p{padding:11px 22px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#6366f1);color:#fff;font-weight:700;font-size:14px}
+.btn-g{padding:11px 18px;border-radius:8px;border:1px solid rgba(195,192,255,.26);background:rgba(27,27,36,.8);font-size:14px}
+#spacer{height:520vh;position:relative;z-index:2;pointer-events:none}
+@media(max-width:820px){#focus{grid-template-columns:1fr;align-items:end;background:linear-gradient(0deg,rgba(11,10,18,.95) 0%,rgba(11,10,18,.65) 55%,transparent 100%)}#scrollHint{display:none}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="vignette"></div>
+<div id="gate" aria-label="Loading 3D Showcase">
+  <div>
+    <h1 class="serif">3D Project Well</h1>
+    <p>8 production platforms by Muhammad Qasim — scroll to descend, click any card to inspect.</p>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+</div>
+
+<header>
+  <div class="logo"><span class="mk mono">MQ</span><span>Muhammad Qasim · 3D Reel</span></div>
+  <nav>
+    <button id="soundBtn" type="button" aria-pressed="false">Ambient: Off</button>
+    <button id="exitBtn" type="button">Close 3D (Esc)</button>
+  </nav>
+</header>
+
+<div id="hero" class="ov">
+  <h1 class="serif">Production Systems</h1>
+  <p>Scroll to descend into the cylinder or click any glowing project screen to bring it forward.</p>
+</div>
+<div id="scrollHint" class="ov mono">SCROLL TO DESCEND<span></span></div>
+<div id="tip"><b id="tipName"></b><span class="mono">Inspect →</span></div>
+
+<section id="focus" aria-hidden="true">
+  <div class="fc">
+    <span class="cat mono" id="fCat"></span>
+    <h2 class="serif" id="fName"></h2>
+    <p id="fDesc"></p>
+    <div class="tags mono" id="fTags"></div>
+    <div class="acts">
+      <button class="btn-p" id="fOpen" type="button">Open Case Study →</button>
+      <button class="btn-g" id="fPrev" type="button">← Prev</button>
+      <button class="btn-g" id="fNext" type="button">Next →</button>
+      <button class="btn-g" id="fBack" type="button">Back to 3D</button>
+    </div>
+  </div>
+</section>
+
+<div id="spacer"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const S = [
+    { slug:'aerodesk-b2b-travel-portal', n:'AeroDesk', cat:'B2B Aviation SaaS · 2026', d:'Live Duffel Air API v2 flight booking, interactive seat maps, WebRTC Passport MRZ OCR scanner, and Chart.js analytics deployed on Wasmer Edge WASI.', tags:['Laravel 13','Duffel Air v2','TiDB Cloud','Tesseract OCR'], bg:'#0e1730', fg:'#e8f0ff', ac:'#1fb5ff', art:'flight' },
+    { slug:'atv-roatan-multi-gateway-commerce', n:'ATV Roatan', cat:'Multi-Gateway Commerce · 2026', d:'Production tour booking checkout unifying PixelPay 3DS, PayPal Orders v2, and Stripe PaymentIntents with timing-safe HMAC-SHA256/512 verification.', tags:['Next.js 16','Stripe','PayPal v2','PixelPay 3DS'], bg:'#191336', fg:'#f1efff', ac:'#8b5cff', art:'pay' },
+    { slug:'kissanmandi-realtime-auction-exchange', n:'KissanMandi', cat:'Real-Time AgriTech · 2026', d:'Zero-commission agricultural marketplace across 25+ districts with Socket.io live auction rooms, MongoDB 2dsphere geo search, and English/Urdu RTL i18n.', tags:['Next.js 16','Socket.io','2dsphere Geo','Urdu RTL'], bg:'#09241e', fg:'#e8fff7', ac:'#10b981', art:'live' },
+    { slug:'numetrical-uk-property-platform', n:'Numetrical UK', cat:'Commercial Services SEO · 2026', d:'Northern England commercial trades platform with 6 trade landing pages, 10 statically generated regional case studies, and UK LocalBusiness JSON-LD SEO.', tags:['Next.js 16','Server Actions','MongoDB','JSON-LD'], bg:'#24180b', fg:'#fff5e8', ac:'#f59e0b', art:'seo' },
+    { slug:'khadija-boutique-fashion-commerce', n:'Khadija Boutique', cat:'Editorial E-Commerce · 2026', d:'9-view fashion storefront localized for Pakistan with SKU search, slide-out bag, Meezan Bank IBFT receipt verification, COD, and Laravel 13 backend.', tags:['React 19','Framer Motion','Laravel 13','IBFT/COD'], bg:'#2a0e22', fg:'#fff0f7', ac:'#ec4899', art:'shop' },
+    { slug:'qayam-hostel-discovery-platform', n:'Qayam', cat:'Peshawar Housing Portal · 2026', d:'Zero-commission hostel discovery and warden management portal with map exploration, owner-verified JWT CRUD APIs, and regional PK-KP geo SEO.', tags:['React 19','Express 5','MongoDB','JWT'], bg:'#0b1e29', fg:'#e7f9ff', ac:'#06b6d4', art:'map' },
+    { slug:'findit-lost-and-found-platform', n:'FINDiT', cat:'NAVTTC Grade A+ Capstone · 2026', d:'Community lost-and-found platform with direct Cloudinary photo uploads, full-text MongoDB search, computed trust scores, and Helmet/rate-limited Express APIs.', tags:['React 19','Express 5','Cloudinary','Trust Score'], bg:'#1b1433', fg:'#f3f0ff', ac:'#6366f1', art:'shield' },
+    { slug:'context-aware-gemini-ai-chatbot', n:'Gemini AI PWA', cat:'Generative AI App · 2026', d:'Context-aware conversational AI Progressive Web App powered by Google Gemini API with secure asynchronous Express routing and persistent state.', tags:['React','Node.js','Google Gemini','PWA'], bg:'#091826', fg:'#e9f7ff', ac:'#38bdf8', art:'ai' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = innerWidth < 720;
+
+  // Procedural 2D Canvas Art for each project card
+  const TW = 1024, TH = 640;
+  function paint(s, i) {
+    const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
+    const c = cv.getContext('2d');
+    c.fillStyle = s.bg; c.fillRect(0, 0, TW, TH);
+    const g = c.createRadialGradient(780, 290, 20, 780, 290, 480);
+    g.addColorStop(0, s.ac + '44'); g.addColorStop(1, s.ac + '00');
+    c.fillStyle = g; c.fillRect(0, 0, TW, TH);
+
+    // Subtle architectural grid
+    c.strokeStyle = 'rgba(255,255,255,0.06)'; c.lineWidth = 1;
+    for (let x = 0; x < TW; x += 64) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, TH); c.stroke(); }
+    for (let y = 0; y < TH; y += 64) { c.beginPath(); c.moveTo(0, y); c.lineTo(TW, y); c.stroke(); }
+
+    // Abstract geometric motif per card
+    c.save();
+    c.strokeStyle = s.ac; c.fillStyle = s.ac;
+    for (let k = 0; k < 4; k++) {
+      c.globalAlpha = 0.16 + k * 0.12;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.arc(760, 290, 65 + k * 48, (i + k) * 0.5, (i + k) * 0.5 + Math.PI * 1.35);
+      c.stroke();
+    }
+    c.globalAlpha = 0.85;
+    c.beginPath(); c.arc(760, 290, 18, 0, Math.PI * 2); c.fill();
+    c.restore();
+
+    // Header badge
+    c.fillStyle = s.ac; c.font = '500 22px "Red Hat Mono", monospace';
+    c.fillText(String(i + 1).padStart(2, '0') + '  /  ' + s.cat.toUpperCase(), 54, 78);
+
+    // Title
+    c.fillStyle = s.fg; c.font = '600 76px "Yrsa", Georgia, serif';
+    c.fillText(s.n, 54, 420);
+
+    // Stack pills
+    c.font = '500 20px "Red Hat Mono", monospace';
+    let px = 54;
+    s.tags.slice(0, 3).forEach(tag => {
+      const w = c.measureText(tag).width + 36;
+      c.fillStyle = 'rgba(255,255,255,0.09)';
+      c.fillRect(px, 470, w, 42);
+      c.strokeStyle = s.ac + '88'; c.lineWidth = 1.5;
+      c.strokeRect(px, 470, w, 42);
+      c.fillStyle = s.fg;
+      c.fillText(tag, px + 18, 498);
+      px += w + 14;
+    });
+
+    return cv;
+  }
+
+  // Three.js Scene
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  $('stage').appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b0a12);
+  scene.fog = new THREE.Fog(0x0b0a12, 10, 38);
+  const cam = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.1, 100);
+  const well = new THREE.Group(); scene.add(well);
+
+  // Post-processing pass (chromatic aberration + zoom blur + vignette)
+  const rt = new THREE.WebGLRenderTarget(innerWidth, innerHeight);
+  rt.texture.encoding = THREE.sRGBEncoding;
+  const pt = new THREE.ShaderMaterial({
+    uniforms: { tD: { value: rt.texture }, uSpeed: { value: 0 }, uTime: { value: 0 }, uAsp: { value: innerWidth / innerHeight } },
+    depthTest: false, depthWrite: false,
+    vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',
+    fragmentShader: `uniform sampler2D tD;uniform float uSpeed,uTime,uAsp;varying vec2 vUv;
+    void main(){vec2 c=vec2(0.5);vec2 d=vUv-c;float r=length(d*vec2(uAsp,1.0));
+      vec3 col=vec3(0.0);for(int i=0;i<8;i++){float f=float(i)/7.0;col+=texture2D(tD,c+d*(1.0-uSpeed*0.09*f*(0.3+r))).rgb;}col/=8.0;
+      float ca=(0.0012+uSpeed*0.011)*r;
+      col.r=mix(col.r,texture2D(tD,c+d*(1.0+ca)).r,0.75);
+      col.b=mix(col.b,texture2D(tD,c+d*(1.0-ca)).b,0.75);
+      col*=mix(0.32,1.08,smoothstep(1.08,0.18,r));
+      gl_FragColor=vec4(col,1.0);}`
+  });
+  const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), pt));
+
+  // Cylinder of project screens
+  const R = 5.8, PER = 8, RINGS = 6, CW = 3.6, CH = 2.25, STEP = 2.65;
+  const cards = [], rings = [];
+  const texs = S.map((s, i) => {
+    const t = new THREE.CanvasTexture(paint(s, i));
+    t.encoding = THREE.sRGBEncoding;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return t;
+  });
+
+  const geo = new THREE.PlaneGeometry(CW, CH, 12, 1);
+  // Subtle inward cylinder curvature
+  const posAttr = geo.attributes.position;
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = posAttr.getX(i);
+    const z = -(x * x) * 0.055;
+    posAttr.setZ(i, z);
+  }
+  geo.computeVertexNormals();
+
+  for (let r = 0; r < RINGS; r++) {
+    const ring = new THREE.Group();
+    ring.position.y = -r * STEP;
+    for (let k = 0; k < PER; k++) {
+      const th = (k / PER) * Math.PI * 2;
+      const si = (k + r * 3) % S.length;
+      const g = new THREE.Group();
+      g.position.set(R * Math.cos(th), 0, R * Math.sin(th));
+      g.lookAt(0, 0, 0);
+      g.userData.base = g.position.clone();
+      const mat = new THREE.MeshBasicMaterial({ map: texs[si], side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.userData = { si, r, hv: 0 };
+      const frame = new THREE.Mesh(
+        new THREE.PlaneGeometry(CW + 0.1, CH + 0.1),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(0x2d2b42), side: THREE.DoubleSide })
+      );
+      frame.position.z = -0.04;
+      g.userData.frame = frame;
+      g.add(frame, mesh);
+      ring.add(g);
+      cards.push(mesh);
+    }
+    well.add(ring);
+    rings.push(ring);
+  }
+
+  // Glowing floor & metallic centerpiece crystal
+  const floorY = -(RINGS - 1) * STEP - 2.6;
+  const fc = document.createElement('canvas'); fc.width = fc.height = 512;
+  const fctx = fc.getContext('2d');
+  const fg = fctx.createRadialGradient(256, 256, 0, 256, 256, 256);
+  fg.addColorStop(0, '#c3c0ff'); fg.addColorStop(0.25, '#4f46e5'); fg.addColorStop(0.65, '#13122b'); fg.addColorStop(1, '#0b0a12');
+  fctx.fillStyle = fg; fctx.fillRect(0, 0, 512, 512);
+  const floor = new THREE.Mesh(
+    new THREE.CircleGeometry(R + 0.8, 64),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(fc), fog: false })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = floorY;
+  scene.add(floor);
+
+  const emblem = new THREE.Mesh(
+    new THREE.OctahedronGeometry(1.15, 0),
+    new THREE.MeshPhysicalMaterial({ color: 0x4f46e5, emissive: 0x1fb5ff, emissiveIntensity: 0.25, metalness: 0.7, roughness: 0.18, clearcoat: 1 })
+  );
+  emblem.position.set(0, floorY + 1.5, 0);
+  scene.add(emblem);
+  scene.add(new THREE.HemisphereLight(0xc3c0ff, 0x13121b, 1.1));
+  const pl = new THREE.PointLight(0x1fb5ff, 2.2, 18);
+  pl.position.set(0, floorY + 3.5, 2);
+  scene.add(pl);
+
+  // Floating particles
+  const PN = mobile ? 90 : 180;
+  const pPos = new Float32Array(PN * 3);
+  for (let i = 0; i < PN; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const rad = Math.sqrt(Math.random()) * (R * 0.82);
+    pPos.set([Math.cos(a) * rad, floorY + Math.random() * (Math.abs(floorY) + 4), Math.sin(a) * rad], i * 3);
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.06, color: 0x1fb5ff, transparent: true, opacity: 0.7 }));
+  scene.add(particles);
+
+  // Interaction & Focus overlay
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(9, 9);
+  let hover = null, mx = innerWidth / 2, my = innerHeight / 2, focusIdx = -1;
+  const focusEl = $('focus'), tip = $('tip');
+
+  function openFocus(si) {
+    focusIdx = si;
+    const item = S[si];
+    $('fCat').textContent = item.cat;
+    $('fName').textContent = item.n;
+    $('fDesc').textContent = item.d;
+    $('fTags').innerHTML = item.tags.map(t => `<span>${t}</span>`).join('');
+    focusEl.classList.add('on');
+    focusEl.setAttribute('aria-hidden', 'false');
+  }
+  function closeFocus() {
+    focusIdx = -1;
+    focusEl.classList.remove('on');
+    focusEl.setAttribute('aria-hidden', 'true');
+  }
+
+  $('fBack').addEventListener('click', closeFocus);
+  $('fPrev').addEventListener('click', () => openFocus((focusIdx - 1 + S.length) % S.length));
+  $('fNext').addEventListener('click', () => openFocus((focusIdx + 1) % S.length));
+  $('fOpen').addEventListener('click', () => {
+    const slug = S[focusIdx]?.slug;
+    if (slug && window.parent) {
+      window.parent.postMessage({ type: 'mq-3d-navigate', href: '/projects/' + slug }, '*');
+    }
+  });
+  $('exitBtn').addEventListener('click', () => window.parent?.postMessage({ type: 'mq-3d-close' }, '*'));
+
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (focusIdx >= 0) closeFocus();
+      else window.parent?.postMessage({ type: 'mq-3d-close' }, '*');
+    } else if (focusIdx >= 0 && e.key === 'ArrowLeft') openFocus((focusIdx - 1 + S.length) % S.length);
+    else if (focusIdx >= 0 && e.key === 'ArrowRight') openFocus((focusIdx + 1) % S.length);
+  });
+
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  });
+  renderer.domElement.addEventListener('click', () => {
+    if (focusIdx >= 0) { closeFocus(); return; }
+    if (hover) openFocus(hover.userData.si);
+  });
+
+  // Web Audio API Ambient Drone
+  let ac = null, gain = null, soundOn = false;
+  $('soundBtn').addEventListener('click', () => {
+    try {
+      if (!ac) {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        gain = ac.createGain(); gain.gain.value = 0;
+        const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520;
+        lp.connect(gain); gain.connect(ac.destination);
+        [55, 82.4, 110, 164.8].forEach((f, idx) => {
+          const o = ac.createOscillator(); o.type = idx % 2 ? 'triangle' : 'sine'; o.frequency.value = f;
+          const g = ac.createGain(); g.gain.value = 0.22 / (idx + 1);
+          o.connect(g); g.connect(lp); o.start();
+        });
+      }
+      soundOn = !soundOn; ac.resume();
+      gain.gain.setTargetAtTime(soundOn ? 0.08 : 0, ac.currentTime, 0.45);
+      $('soundBtn').textContent = soundOn ? 'Ambient: On' : 'Ambient: Off';
+      $('soundBtn').setAttribute('aria-pressed', String(soundOn));
+    } catch {}
+  });
+
+  // Scroll & Animation Loop
+  let prog = 0, target = 0, lastProg = 0, speedS = 0, tx = 0, ty = 0;
+  const readScroll = () => {
+    const max = $('spacer').offsetHeight - innerHeight;
+    target = max > 0 ? Math.max(0, Math.min(1, scrollY / max)) : 0;
+  };
+  addEventListener('scroll', readScroll, { passive: true });
+  addEventListener('resize', () => {
+    cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight); rt.setSize(innerWidth, innerHeight);
+    pt.uniforms.uAsp.value = innerWidth / innerHeight;
+  });
+
+  const clock = new THREE.Clock();
+  function animate() {
+    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    prog += (target - prog) * (reduce ? 1 : Math.min(1, dt * 4.5));
+    const vel = Math.abs(prog - lastProg) / Math.max(dt, 0.001);
+    lastProg = prog;
+    speedS += (Math.min(1, vel * 4.5) - speedS) * Math.min(1, dt * 5);
+    tx += (mx / innerWidth - 0.5 - tx) * 0.05;
+    ty += (my / innerHeight - 0.5 - ty) * 0.05;
+
+    rings.forEach((ring, r) => {
+      if (!reduce) ring.rotation.y = t * (0.08 + r * 0.025) + prog * (2.6 + r * 0.2);
+    });
+    emblem.rotation.y = t * 0.55;
+    emblem.rotation.x = Math.sin(t * 0.7) * 0.35;
+    particles.rotation.y = t * 0.04;
+
+    // Camera glides smoothly down the center of the well and looks forward at the cards
+    const camY = 1.6 + (floorY + 3.1 - 1.6) * prog;
+    cam.position.set(tx * 0.85, camY, 0.4 + ty * 0.45);
+    cam.lookAt(tx * 1.4, camY - 1.2 + prog * 1.1, -6);
+
+    $('hero').style.opacity = String(Math.max(0, 1 - prog * 6));
+    $('scrollHint').style.opacity = String(Math.max(0, 1 - prog * 6));
+
+    // Raycast hover
+    let h = null;
+    if (focusIdx < 0 && !mobile) {
+      ray.setFromCamera(ndc, cam);
+      const hit = ray.intersectObjects(cards, false)[0];
+      if (hit && hit.distance < 18) h = hit.object;
+    }
+    if (h !== hover) {
+      hover = h;
+      if (h) $('tipName').textContent = S[h.userData.si].n;
+    }
+    cards.forEach(c => {
+      const want = c === hover ? 1 : 0;
+      c.userData.hv += (want - c.userData.hv) * Math.min(1, dt * 10);
+      c.parent.position.copy(c.parent.userData.base).multiplyScalar(1 - 0.06 * c.userData.hv);
+      c.parent.userData.frame.material.color.setHex(want ? 0x1fb5ff : 0x2d2b42);
+    });
+
+    tip.style.opacity = hover && focusIdx < 0 ? '1' : '0';
+    tip.style.left = mx + 'px';
+    tip.style.top = my + 'px';
+    renderer.domElement.style.cursor = hover ? 'pointer' : '';
+
+    pt.uniforms.uSpeed.value = reduce ? 0 : speedS;
+    pt.uniforms.uTime.value = t;
+    renderer.setRenderTarget(rt);
+    renderer.render(scene, cam);
+    renderer.setRenderTarget(null);
+    renderer.render(postScene, postCam);
+    requestAnimationFrame(animate);
+  }
+
+  // Quick gate animation
+  let pct = 20;
+  const iv = setInterval(() => { pct = Math.min(100, pct + 28); $('barFill').style.width = pct + '%'; }, 90);
+  setTimeout(() => {
+    clearInterval(iv); $('barFill').style.width = '100%';
+    animate();
+    setTimeout(() => $('gate').classList.add('gone'), 220);
+  }, 380);
+  $('gate').addEventListener('click', () => $('gate').classList.add('gone'));
+})();
+</script>
+</body>
+</html>

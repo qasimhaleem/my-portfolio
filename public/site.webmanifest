@@ -1,0 +1,10 @@
+{
+  "name": "Muhammad Qasim — Full-Stack Software Engineer",
+  "short_name": "M. Qasim",
+  "description": "Full-Stack Software Engineer specializing in Next.js, React 19, TypeScript, Node.js, Laravel 13, multi-gateway payments, real-time systems, and AI web apps.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#13121b",
+  "theme_color": "#4f46e5"
+}

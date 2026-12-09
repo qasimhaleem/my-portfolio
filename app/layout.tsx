@@ -1,30 +1,145 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Lato, Red_Hat_Mono, Yrsa } from "next/font/google";
 import "./globals.css";
+import { PROFILE } from "@/data/portfolio";
+import { ThemeProvider } from "@/components/portfolio/ThemeProvider";
+import { SplashScreen } from "@/components/portfolio/SplashScreen";
+import { SmoothScrollProvider } from "@/components/portfolio/SmoothScrollProvider";
+import { Navbar } from "@/components/portfolio/Navbar";
+import { Footer } from "@/components/portfolio/Footer";
+import { Showcase3DModal } from "@/components/portfolio/Showcase3DModal";
+import { AiAssistant } from "@/components/portfolio/AiAssistant";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const yrsa = Yrsa({
   subsets: ["latin"],
+  variable: "--font-yrsa",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const lato = Lato({
   subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-lato",
+  display: "swap",
 });
 
-export const metadata = {
-  metadataBase: new URL('https://myportfolio.com'), // IMPORTANT: Update this before deployment!
-  title: "DevArchitect - Portfolio",
-  description: "Building Scalable, Production-Ready Applications",
+const redHatMono = Red_Hat_Mono({
+  subsets: ["latin"],
+  variable: "--font-redhat-mono",
+  display: "swap",
+});
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://muhammadqasim.dev";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#13121b" },
+    { media: "(prefers-color-scheme: light)", color: "#fcf8ff" },
+  ],
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${PROFILE.name} — ${PROFILE.role} | Next.js, TypeScript & Laravel`,
+    template: `%s | ${PROFILE.name}`,
+  },
+  description: PROFILE.subheadline,
+  manifest: "/site.webmanifest",
+  keywords: [
+    "Muhammad Qasim",
+    "Full-Stack Software Engineer",
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Laravel 13",
+    "MERN Stack",
+    "Multi-Gateway Payments",
+    "Duffel Air API",
+    "SafeX Solution",
+    "Peshawar",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: PROFILE.name,
+    title: `${PROFILE.name} — ${PROFILE.role}`,
+    description: PROFILE.subheadline,
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PROFILE.name} — ${PROFILE.role}`,
+    description: PROFILE.subheadline,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: PROFILE.name,
+      jobTitle: PROFILE.role,
+      url: SITE_URL,
+      email: `mailto:${PROFILE.email}`,
+      telephone: PROFILE.phone,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Peshawar",
+        addressCountry: "PK",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "Aadil Digital Apex",
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Islamia College University, Peshawar",
+      },
+      sameAs: [PROFILE.github, PROFILE.safexProfile],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: `${PROFILE.name} — Portfolio`,
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased dark`}
+      className={`${yrsa.variable} ${lato.variable} ${redHatMono.variable} dark`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col bg-[#0a0a0a] text-[#ededed]">
-        {children}
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className="min-h-screen flex flex-col bg-architect-grid selection:bg-[#4F46E5] selection:text-white">
+        <noscript>
+          <style>{`#splash-screen{display:none!important}html.spl-lock,html.spl-lock body{overflow:auto!important}`}</style>
+        </noscript>
+        <ThemeProvider>
+          <SplashScreen />
+          <SmoothScrollProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <Showcase3DModal />
+            <AiAssistant />
+          </SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
