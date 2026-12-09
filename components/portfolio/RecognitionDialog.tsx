@@ -35,8 +35,8 @@ export function RecognitionSection() {
           </h2>
         </div>
         <p className="text-sm text-[var(--ink-muted)] max-w-md">
-          Backed by national full-stack distinction (NAVTTC Grade A+), university team leadership at
-          SafeX Solution, and live multi-gateway client systems.
+          Backed by national engineering distinction (Grade A+), university team leadership at SafeX
+          Solution, and live multi-provider client platforms.
         </p>
       </div>
 

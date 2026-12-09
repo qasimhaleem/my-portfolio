@@ -3,14 +3,15 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Check,
+  Clock,
   Download,
-  GitBranch,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { GitHubIcon } from "@/components/portfolio/GitHubIcon";
 import {
+  BLOG_POSTS,
   EXPERIENCES,
   PROCESS_STEPS,
   PROFILE,
@@ -21,6 +22,7 @@ import {
 import { OrbitalShowcase } from "@/components/portfolio/OrbitalShowcase";
 import { AskAiButton, Launch3DButton } from "@/components/portfolio/Launch3DButton";
 import { RecognitionSection } from "@/components/portfolio/RecognitionDialog";
+import { SpotlightCard } from "@/components/portfolio/SpotlightCard";
 
 export default function HomePage() {
   const featured = PROJECTS.filter((p) => p.featured);
@@ -28,20 +30,17 @@ export default function HomePage() {
 
   return (
     <div className="relative overflow-x-clip">
-      {/* =================================================================
-          1. HERO SECTION (Aether Editorial 12-Col + SafeX Counters & Orbit)
-          ================================================================= */}
+      {/* 1. HERO SECTION */}
       <section className="relative max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Editorial Intro (7 cols) */}
           <div className="lg:col-span-7 space-y-7">
             <div
               data-hero-stagger=""
               className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass text-xs font-tech text-[var(--ink)]"
             >
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#10B981]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--emerald)] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--emerald)]" />
               </span>
               <span>{PROFILE.availability}</span>
             </div>
@@ -49,11 +48,11 @@ export default function HomePage() {
             <div className="space-y-4">
               <h1
                 data-hero-stagger=""
-                className="font-editorial text-[clamp(2.7rem,5.5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-[var(--ink)] text-balance"
+                className="font-editorial text-[clamp(2.7rem,5.5vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-[var(--ink)] text-balance"
               >
-                Architecting{" "}
-                <span className="text-gradient-brand">Resilient Full-Stack</span>{" "}
-                Platforms &amp; Expressive Interfaces.
+                Building{" "}
+                <span className="text-gradient-brand">High-Converting Digital</span>{" "}
+                Platforms &amp; Reliable Systems.
               </h1>
               <p
                 data-hero-stagger=""
@@ -64,43 +63,42 @@ export default function HomePage() {
               </p>
             </div>
 
-            {/* Skill Chips */}
+            {/* Solution Chips */}
             <div data-hero-stagger="" className="flex flex-wrap gap-2">
               {[
-                "Next.js 16 & React 19",
-                "TypeScript",
-                "Laravel 13 & PHP 8.3+",
-                "Stripe · PayPal · PixelPay",
-                "Duffel Air API v2",
-                "Socket.io & Gemini AI",
+                "Custom Web Platforms",
+                "Global Multi-Provider Checkout",
+                "Live Travel & Booking Portals",
+                "Real-Time Marketplaces",
+                "Interactive 3D Experiences",
+                "AI Chat & Voice Assistants",
               ].map((chip) => (
                 <span
                   key={chip}
-                  className="font-tech text-[11px] px-3 py-1 rounded-full bg-[var(--surface-low)] border border-[var(--outline)] text-[var(--ink-muted)]"
+                  className="font-tech text-[11px] px-3 py-1 rounded-full bg-[var(--surface-low)] border border-[var(--outline)] text-[var(--ink-muted)] hover:border-[var(--primary)] hover:text-[var(--ink)] transition-colors"
                 >
                   {chip}
                 </span>
               ))}
             </div>
 
-            {/* Primary & Interactive CTAs */}
+            {/* CTAs */}
             <div data-hero-stagger="" className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-bold transition-all shadow-[0_0_32px_rgba(79,70,229,0.45)]"
+                className="btn-sheen inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-bold shadow-[0_0_30px_rgba(79,70,229,0.4)]"
               >
                 <span>Explore My Work</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Launch3DButton label="Live 3D Showcase" />
-              <a
-                href={PROFILE.cvUrl}
-                download
+              <Link
+                href="/resume"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[var(--outline)] bg-[var(--surface-low)] text-sm font-bold text-[var(--ink)] hover:border-[var(--primary)] transition-colors"
               >
                 <Download className="w-4 h-4 text-[var(--primary)]" />
-                <span>CV (PDF)</span>
-              </a>
+                <span>Resume / CV</span>
+              </Link>
             </div>
 
             {/* Trust Strip */}
@@ -112,27 +110,26 @@ export default function HomePage() {
               <span>·</span>
               <span>SafeX ICP Team Lead</span>
               <span>·</span>
-              <span className="text-[#10B981]">NAVTTC MERN Grade A+</span>
+              <span className="text-[var(--emerald)] font-semibold">National Grade A+ Distinction</span>
               <span>·</span>
               <a
-                href={PROFILE.github}
+                href={PROFILE.safexProfile}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 hover:text-[var(--primary)]"
               >
-                <GitHubIcon className="w-3.5 h-3.5" />
-                github.com/qasimhaleem
+                Featured Skilled Student
+                <ArrowUpRight className="w-3 h-3" />
               </a>
             </div>
           </div>
 
-          {/* Right SafeX-Inspired Orbital Visual (5 cols) */}
           <div data-hero-stagger="" className="lg:col-span-5 flex flex-col items-center">
             <OrbitalShowcase />
           </div>
         </div>
 
-        {/* Animated Stat Counters Bar (SafeX-style) */}
+        {/* Animated Stat Counters Bar */}
         <dl
           data-r=""
           className="mt-14 glass rounded-2xl p-6 sm:p-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6"
@@ -153,12 +150,10 @@ export default function HomePage() {
         </dl>
       </section>
 
-      {/* =================================================================
-          2. INFINITE TECH MARQUEE RIBBON (SafeX Style)
-          ================================================================= */}
+      {/* 2. INFINITE CAPABILITIES MARQUEE RIBBON */}
       <section
-        aria-label="Core technology stack"
-        className="border-y border-[var(--outline)] bg-[var(--surface-low)]/60 py-5"
+        aria-label="Core solution domains"
+        className="border-y border-[var(--outline)] bg-[var(--surface-card)]/65 py-5"
       >
         <div className="marquee-wrap">
           <div className="marquee-track">
@@ -174,9 +169,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =================================================================
-          3. SELECTED WORK (Aether Editorial Asymmetric Grid)
-          ================================================================= */}
+      {/* 3. SELECTED WORK */}
       <section
         id="projects"
         className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-20"
@@ -187,7 +180,7 @@ export default function HomePage() {
               Selected Production Work
             </span>
             <h2 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--ink)]">
-              Case studies in full-stack architecture.
+              Case studies in digital product delivery.
             </h2>
           </div>
           <Link
@@ -200,183 +193,178 @@ export default function HomePage() {
         </div>
 
         <div className="space-y-7">
-          {/* Featured Project 1 — Full-Width 12-Col Editorial Split */}
           {heroProject && (
-            <article
-              data-r=""
-              className="surface-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-            >
-              <div
-                className="lg:col-span-6 rounded-2xl p-7 sm:p-9 min-h-[280px] flex flex-col justify-between relative overflow-hidden border border-[var(--outline)]"
-                style={{
-                  background: `linear-gradient(135deg, ${heroProject.accentFrom}30 0%, ${heroProject.accentTo}20 50%, var(--surface) 100%)`,
-                }}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-tech text-xs px-3 py-1 rounded-full bg-[var(--surface)]/85 border border-[var(--outline)] text-[var(--cyan)]">
-                    01 · FEATURED FLAGSHIP
-                  </span>
-                  <span className="font-tech text-xs text-[var(--ink-muted)]">
-                    {heroProject.year}
-                  </span>
-                </div>
-                <div className="my-6 space-y-2">
-                  <p className="font-tech text-xs uppercase tracking-widest text-[var(--primary)]">
-                    {heroProject.clientOrContext}
-                  </p>
-                  <h3 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--ink)]">
-                    {heroProject.title}
-                  </h3>
-                  <p className="text-sm text-[var(--ink-muted)]">{heroProject.subtitle}</p>
-                </div>
-                <div className="font-tech text-xs text-[#10B981]">
-                  {heroProject.impactMetric}
-                </div>
-              </div>
-
-              <div className="lg:col-span-6 space-y-5">
-                <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-                  {heroProject.summary}
-                </p>
-                <ul className="space-y-2.5 text-sm text-[var(--ink-muted)]">
-                  {heroProject.highlights.slice(0, 3).map((h) => (
-                    <li key={h} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-1" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-2">
-                  {heroProject.stack.slice(0, 7).map((s) => (
-                    <span
-                      key={s}
-                      className="font-tech text-[11px] px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--outline)] text-[var(--ink-muted)]"
-                    >
-                      {s}
+            <SpotlightCard tilt={false} data-r="" className="rounded-3xl p-6 sm:p-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div
+                  className="lg:col-span-6 rounded-2xl p-7 sm:p-9 min-h-[280px] flex flex-col justify-between relative overflow-hidden border border-[var(--outline)]"
+                  style={{
+                    background: `linear-gradient(135deg, ${heroProject.accentFrom}28 0%, ${heroProject.accentTo}18 55%, var(--surface) 100%)`,
+                  }}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-tech text-xs px-3 py-1 rounded-full bg-[var(--surface)]/90 border border-[var(--outline)] text-[var(--cyan)]">
+                      01 · FEATURED FLAGSHIP
                     </span>
-                  ))}
+                    <span className="font-tech text-xs text-[var(--ink-muted)]">
+                      {heroProject.year}
+                    </span>
+                  </div>
+                  <div className="my-6 space-y-2">
+                    <p className="font-tech text-xs uppercase tracking-widest text-[var(--primary)]">
+                      {heroProject.clientOrContext}
+                    </p>
+                    <h3 className="font-editorial text-4xl sm:text-5xl font-bold text-[var(--ink)]">
+                      {heroProject.title}
+                    </h3>
+                    <p className="text-sm text-[var(--ink-muted)]">{heroProject.subtitle}</p>
+                  </div>
+                  <div className="font-tech text-xs font-semibold text-[var(--emerald)]">
+                    {heroProject.impactMetric}
+                  </div>
                 </div>
-                <div className="pt-3 border-t border-[var(--outline)] flex items-center justify-between">
-                  <Link
-                    href={`/projects/${heroProject.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--primary)] hover:underline"
-                  >
-                    Read Full Case Study
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                  <AskAiButton
-                    prefill="Tell me about AeroDesk architecture"
-                    label="Ask AI about AeroDesk"
-                  />
+
+                <div className="lg:col-span-6 space-y-5">
+                  <p className="text-base text-[var(--ink-muted)] leading-relaxed">
+                    {heroProject.summary}
+                  </p>
+                  <ul className="space-y-2.5 text-sm text-[var(--ink-muted)]">
+                    {heroProject.highlights.slice(0, 3).map((h) => (
+                      <li key={h} className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 text-[var(--emerald)] shrink-0 mt-1" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-2">
+                    {heroProject.capabilities.map((cap) => (
+                      <span
+                        key={cap}
+                        className="font-tech text-[11px] px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--outline)] text-[var(--ink-muted)]"
+                      >
+                        {cap}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="pt-3 border-t border-[var(--outline)] flex flex-wrap items-center justify-between gap-3">
+                    <Link
+                      href={`/projects/${heroProject.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--primary)] hover:underline"
+                    >
+                      Read Full Case Study
+                      <ArrowUpRight className="w-4 h-4" />
+                    </Link>
+                    <AskAiButton
+                      prefill="Tell me about AeroDesk features and business impact"
+                      label="Ask AI about AeroDesk"
+                    />
+                  </div>
                 </div>
               </div>
-            </article>
+            </SpotlightCard>
           )}
 
-          {/* Featured Projects 2 & 3 — Asymmetric 7 + 5 Split (Aether Stitch) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7" data-stagger-group="">
             {[
               { p: secondProject, span: "lg:col-span-7", num: "02" },
               { p: thirdProject, span: "lg:col-span-5", num: "03" },
             ].map(
               ({ p, span, num }) =>
                 p && (
-                  <article
+                  <SpotlightCard
                     key={p.slug}
-                    data-r=""
-                    className={`${span} surface-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6`}
+                    data-stagger-item=""
+                    className={`${span} rounded-3xl p-6 sm:p-7`}
                   >
-                    <div className="space-y-4">
-                      <div
-                        className="rounded-2xl p-6 border border-[var(--outline)]"
-                        style={{
-                          background: `linear-gradient(135deg, ${p.accentFrom}25 0%, ${p.accentTo}18 100%)`,
-                        }}
-                      >
-                        <div className="flex items-center justify-between mb-4">
-                          <span className="font-tech text-[11px] text-[var(--primary)]">
-                            {num} · {p.category.toUpperCase()}
-                          </span>
-                          <span className="font-tech text-[11px] text-[var(--ink-muted)]">
-                            {p.year}
-                          </span>
+                    <div className="flex flex-col justify-between h-full gap-6">
+                      <div className="space-y-4">
+                        <div
+                          className="rounded-2xl p-6 border border-[var(--outline)]"
+                          style={{
+                            background: `linear-gradient(135deg, ${p.accentFrom}22 0%, ${p.accentTo}16 100%)`,
+                          }}
+                        >
+                          <div className="flex items-center justify-between mb-4">
+                            <span className="font-tech text-[11px] text-[var(--primary)]">
+                              {num} · {p.category.toUpperCase()}
+                            </span>
+                            <span className="font-tech text-[11px] text-[var(--ink-muted)]">
+                              {p.year}
+                            </span>
+                          </div>
+                          <h3 className="font-editorial text-3xl font-semibold text-[var(--ink)]">
+                            {p.title}
+                          </h3>
+                          <p className="text-xs text-[var(--ink-muted)] mt-1">{p.subtitle}</p>
                         </div>
-                        <h3 className="font-editorial text-3xl font-semibold text-[var(--ink)]">
-                          {p.title}
-                        </h3>
-                        <p className="text-xs text-[var(--ink-muted)] mt-1">{p.subtitle}</p>
+                        <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
+                          {p.summary}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {p.capabilities.map((t) => (
+                            <span
+                              key={t}
+                              className="font-tech text-[11px] px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--outline)] text-[var(--ink-muted)]"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                      <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
-                        {p.summary}
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {p.stack.slice(0, 6).map((t) => (
-                          <span
-                            key={t}
-                            className="font-tech text-[11px] px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--outline)] text-[var(--ink-muted)]"
-                          >
-                            {t}
-                          </span>
-                        ))}
+                      <div className="pt-4 border-t border-[var(--outline)] flex items-center justify-between gap-3">
+                        <span className="font-tech text-[11px] font-semibold text-[var(--emerald)]">
+                          {p.impactMetric}
+                        </span>
+                        <Link
+                          href={`/projects/${p.slug}`}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[var(--primary)] hover:underline shrink-0"
+                        >
+                          Case Study
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
                       </div>
                     </div>
-                    <div className="pt-4 border-t border-[var(--outline)] flex items-center justify-between gap-3">
-                      <span className="font-tech text-[11px] text-[#10B981]">
-                        {p.impactMetric}
-                      </span>
-                      <Link
-                        href={`/projects/${p.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[var(--primary)] hover:underline shrink-0"
-                      >
-                        Case Study
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </article>
+                  </SpotlightCard>
                 )
             )}
           </div>
         </div>
       </section>
 
-      {/* =================================================================
-          4. LIVE 3D SHOWCASE BANNER (SafeX-Inspired Interactive Feature)
-          ================================================================= */}
+      {/* 4. LIVE 3D SHOWCASE BANNER */}
       <section className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pb-20">
         <div
           data-r=""
-          className="relative rounded-3xl p-8 sm:p-12 overflow-hidden border border-[#4F46E5]/35 bg-gradient-to-br from-[#131224] via-[#171630] to-[#0d192c] text-white"
+          className="relative rounded-3xl p-8 sm:p-12 overflow-hidden border border-[#4F46E5]/30 bg-gradient-to-br from-[#191736] via-[#1b1a3d] to-[#0f2442] text-white shadow-[0_24px_60px_rgba(30,27,75,0.22)]"
         >
-          <div className="pointer-events-none absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#1FB5FF]/20 blur-3xl" />
-          <div className="pointer-events-none absolute -left-24 -bottom-24 w-80 h-80 rounded-full bg-[#4F46E5]/25 blur-3xl" />
+          <div className="pointer-events-none absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#1FB5FF]/22 blur-3xl" />
+          <div className="pointer-events-none absolute -left-24 -bottom-24 w-80 h-80 rounded-full bg-[#4F46E5]/28 blur-3xl" />
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <span className="inline-flex items-center gap-2 font-tech text-xs uppercase tracking-[0.18em] text-[#1FB5FF]">
+              <span className="inline-flex items-center gap-2 font-tech text-xs uppercase tracking-[0.18em] text-[#38BDF8]">
                 <Sparkles className="w-3.5 h-3.5" />
-                Interactive WebGL Experience
+                Interactive Spatial Showcase
               </span>
               <h2 className="font-editorial text-4xl sm:text-5xl font-semibold leading-tight">
                 Step Inside the 3D Project Cylinder.
               </h2>
-              <p className="text-sm sm:text-base text-white/75 max-w-2xl leading-relaxed">
-                Built with Three.js, procedural 2D-to-3D CanvasTextures, custom GLSL velocity
-                shaders, raycasting card selection, and optional Web Audio ambient sound —
-                lazy-loaded on demand so your browsing stays instant.
+              <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
+                Descend through an interactive 3D gallery of all 8 production client platforms with
+                responsive motion effects, instant click-to-inspect previews, and optional ambient
+                sound — loaded on demand so browsing stays effortless.
               </p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">
               <Launch3DButton
                 label="Launch Live 3D Demo →"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] hover:opacity-95 text-white text-sm font-bold shadow-[0_0_40px_rgba(31,181,255,0.4)] transition-all"
+                className="btn-sheen inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] hover:opacity-95 text-white text-sm font-bold shadow-[0_0_40px_rgba(31,181,255,0.38)]"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* =================================================================
-          5. CAPABILITIES BENTO & SKILLS MATRIX (SafeX + Aether)
-          ================================================================= */}
+      {/* 5. CAPABILITIES BENTO & EXPERTISE MATRIX */}
       <section
         id="skills"
         className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-20 border-t border-[var(--outline)]"
@@ -384,64 +372,70 @@ export default function HomePage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-r="">
           <div className="space-y-3">
             <span className="font-tech text-xs uppercase tracking-[0.18em] text-[var(--primary)]">
-              What I Build &amp; Core Stack
+              What I Deliver
             </span>
             <h2 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-[var(--ink)]">
-              End-to-end engineering pillars.
+              End-to-end digital pillars.
             </h2>
           </div>
-          <p className="text-sm text-[var(--ink-muted)] max-w-md">
-            From pixel-accurate glassmorphic frontends to cryptographic payment webhooks, real-time
-            WebSockets, and edge cloud deployments.
-          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[var(--outline)] bg-[var(--surface-low)] text-xs font-bold text-[var(--ink)] hover:border-[var(--primary)]"
+            >
+              Services &amp; Packages
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+            <Link
+              href="/skills"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[var(--outline)] bg-[var(--surface-low)] text-xs font-bold text-[var(--ink)] hover:border-[var(--primary)]"
+            >
+              Full Expertise Overview
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
-        {/* 4 Service Pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12" data-stagger-group="">
           {SERVICE_PILLARS.map((pillar) => (
-            <article
-              key={pillar.number}
-              data-r=""
-              className="surface-card rounded-2xl p-6 flex flex-col justify-between gap-5 relative overflow-hidden"
-            >
-              <div
-                className="h-1 w-14 rounded-full"
-                style={{
-                  background: `linear-gradient(90deg, ${pillar.accentFrom}, ${pillar.accentTo})`,
-                }}
-              />
-              <div className="space-y-2.5">
-                <span className="font-tech text-xs text-[var(--primary)]">{pillar.number}</span>
-                <h3 className="font-editorial text-2xl font-semibold text-[var(--ink)]">
-                  {pillar.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
-                  {pillar.description}
-                </p>
+            <SpotlightCard key={pillar.number} data-stagger-item="" className="rounded-2xl p-6">
+              <div className="flex flex-col justify-between h-full gap-5">
+                <div className="space-y-3">
+                  <div
+                    className="h-1 w-14 rounded-full"
+                    style={{
+                      background: `linear-gradient(90deg, ${pillar.accentFrom}, ${pillar.accentTo})`,
+                    }}
+                  />
+                  <span className="block font-tech text-xs text-[var(--primary)]">
+                    {pillar.number}
+                  </span>
+                  <h3 className="font-editorial text-2xl font-semibold text-[var(--ink)]">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </div>
+                <ul className="space-y-1.5 pt-3 border-t border-[var(--outline)] font-tech text-[11px] text-[var(--ink-muted)]">
+                  {pillar.deliverables.map((d) => (
+                    <li key={d} className="flex items-center gap-2">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: pillar.accentTo }}
+                      />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-1.5 pt-3 border-t border-[var(--outline)] font-tech text-[11px] text-[var(--ink-muted)]">
-                {pillar.deliverables.map((d) => (
-                  <li key={d} className="flex items-center gap-2">
-                    <span
-                      className="w-1.5 h-1.5 rounded-full shrink-0"
-                      style={{ backgroundColor: pillar.accentTo }}
-                    />
-                    {d}
-                  </li>
-                ))}
-              </ul>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
 
-        {/* Technical Skills Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6" data-stagger-group="">
           {SKILL_GROUPS.map((group) => (
-            <div
-              key={group.id}
-              data-r=""
-              className="glass rounded-2xl p-6 space-y-4"
-            >
+            <div key={group.id} data-stagger-item="" className="glass rounded-2xl p-6 space-y-4">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h3 className="font-bold text-lg text-[var(--ink)]">{group.title}</h3>
@@ -470,9 +464,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =================================================================
-          6. EXPERIENCE HIGHLIGHT (Aether Clean Editorial Timeline)
-          ================================================================= */}
+      {/* 6. EXPERIENCE HIGHLIGHT */}
       <section
         id="experience"
         className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-20 border-t border-[var(--outline)]"
@@ -487,15 +479,24 @@ export default function HomePage() {
             </h2>
             <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
               Shipping production web systems remotely while leading the SafeX Solution student
-              engineering chapter at Islamia College University, Peshawar.
+              chapter at Islamia College University, Peshawar.
             </p>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--primary)] hover:underline pt-1"
-            >
-              Full Resume &amp; Education
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap gap-4 pt-1">
+              <Link
+                href="/experience"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--primary)] hover:underline"
+              >
+                Full Career Timeline
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/resume"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              >
+                Interactive Resume
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
           <div className="lg:col-span-8 divide-y divide-[var(--outline)] border-y border-[var(--outline)]">
@@ -516,7 +517,7 @@ export default function HomePage() {
                 <div className="sm:col-span-9 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-lg font-bold text-[var(--ink)]">{exp.role}</h3>
-                    <span className="font-tech text-xs px-2.5 py-0.5 rounded-full bg-[var(--surface-low)] border border-[var(--outline)] text-[var(--ink-muted)]">
+                    <span className="font-tech text-xs px-2.5 py-0.5 rounded-full bg-[var(--surface-card)] border border-[var(--outline)] text-[var(--ink-muted)]">
                       {exp.organization}
                     </span>
                   </div>
@@ -528,24 +529,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =================================================================
-          7. PROCESS + "SECURE BY DEFAULT" CARD (SafeX Signature Pair)
-          ================================================================= */}
+      {/* 7. PROCESS + "SECURE BY DEFAULT" CARD */}
       <section className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-20 border-t border-[var(--outline)] space-y-12">
-        {/* 5-Step Process */}
         <div className="space-y-8" data-r="">
           <div className="space-y-2">
-            <span className="font-tech text-xs uppercase tracking-[0.18em] text-[#10B981]">
+            <span className="font-tech text-xs uppercase tracking-[0.18em] text-[var(--emerald)]">
               Simple &amp; Transparent
             </span>
             <h2 className="font-editorial text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
               How we go from idea to live release.
             </h2>
           </div>
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" data-stagger-group="">
             {PROCESS_STEPS.map((s) => (
               <li
                 key={s.step}
+                data-stagger-item=""
                 className="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
@@ -565,45 +564,44 @@ export default function HomePage() {
           </ol>
         </div>
 
-        {/* SafeX-Style "Secure by Default, From First Commit" Card */}
         <div
           data-r=""
           className="glass rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
         >
           <div className="lg:col-span-6 space-y-4">
-            <div className="inline-flex items-center gap-2 font-tech text-xs uppercase tracking-widest text-[#10B981]">
+            <div className="inline-flex items-center gap-2 font-tech text-xs uppercase tracking-widest text-[var(--emerald)]">
               <ShieldCheck className="w-4 h-4" />
-              Security &amp; Engineering Hygiene
+              Security &amp; Quality Standards
             </div>
             <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[var(--ink)]">
-              Secure by default, from the first commit.
+              Secure by default, from day one.
             </h2>
             <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
-              Every system I ship incorporates server-side pricing validation, timing-safe
-              HMAC-SHA256/512 webhook verification, RBAC/JWT rotation, automated Pest/PHPUnit tests,
-              and hardened HTTP security headers before hitting production.
+              Every platform I deliver ships with tamper-proof server-side pricing, cryptographic
+              payment verification, role-based access safety, automated quality checks, and hardened
+              browser security protections before going live.
             </p>
           </div>
           <div className="lg:col-span-6 rounded-2xl border border-[var(--outline)] bg-[var(--surface)] p-5 space-y-3">
             <div className="flex items-center justify-between pb-3 border-b border-[var(--outline)] font-tech text-xs">
               <span className="inline-flex items-center gap-2 text-[var(--ink)]">
-                <GitBranch className="w-3.5 h-3.5 text-[#1FB5FF]" />
-                main
+                <ShieldCheck className="w-3.5 h-3.5 text-[var(--cyan)]" />
+                Release Pipeline
               </span>
-              <code className="px-2 py-0.5 rounded bg-[var(--surface-low)] text-[var(--primary)]">
-                a3f9c1e · verified
-              </code>
+              <span className="px-2 py-0.5 rounded bg-[var(--surface-card)] text-[var(--emerald)]">
+                All Checks Passed
+              </span>
             </div>
             <ol className="space-y-2.5 text-xs">
               {[
-                ["Typed Architecture", "Strict TypeScript / PHP 8.3+ contracts from day one."],
-                ["HMAC & Webhook Safety", "Timing-safe cryptographic proofs & idempotency keys."],
-                ["Automated Testing", "Pest & PHPUnit feature tests mocking API edge cases."],
-                ["SEO & Security Headers", "CSP, JSON-LD Schema, 301 redirects & Lighthouse 90+."],
-                ["Zero-Downtime Deploy", "Shipped cleanly to Vercel, Wasmer Edge, or VPS."],
+                ["Clean Architecture", "Maintainable, well-structured foundation built to scale."],
+                ["Payment & Fraud Safety", "Cryptographic confirmation & duplicate-charge prevention."],
+                ["Automated Verification", "Real-world booking and checkout scenarios verified end to end."],
+                ["Speed & Search Readiness", "Fast mobile loads, preserved links & local search visibility."],
+                ["Smooth Live Launch", "Zero-downtime rollout with full client ownership handover."],
               ].map(([title, desc]) => (
                 <li key={title} className="flex items-start gap-3">
-                  <span className="w-5 h-5 rounded-full bg-[#10B981]/18 text-[#10B981] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-5 h-5 rounded-full bg-[var(--emerald)]/15 text-[var(--emerald)] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3 h-3" />
                   </span>
                   <div>
@@ -617,15 +615,68 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =================================================================
-          8. RECOGNITION & CREDENTIALS (<dialog> Modal)
-          ================================================================= */}
+      {/* 8. RECOGNITION & CREDENTIALS */}
       <RecognitionSection />
 
-      {/* =================================================================
-          9. CLOSING PROJECT ESTIMATE CTA (SafeX-Style)
-          ================================================================= */}
-      <section className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 pb-6">
+      {/* 9. LATEST INSIGHTS */}
+      <section className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-20 border-t border-[var(--outline)]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10" data-r="">
+          <div className="space-y-2">
+            <span className="font-tech text-xs uppercase tracking-[0.18em] text-[var(--primary)]">
+              Insights &amp; Journal
+            </span>
+            <h2 className="font-editorial text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
+              Lessons from live client platforms.
+            </h2>
+          </div>
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[var(--outline)] bg-[var(--surface-low)] text-sm font-bold text-[var(--ink)] hover:border-[var(--primary)] shrink-0"
+          >
+            All Articles
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6" data-stagger-group="">
+          {BLOG_POSTS.map((post) => (
+            <SpotlightCard key={post.slug} data-stagger-item="" className="rounded-2xl p-6">
+              <div className="flex flex-col justify-between h-full gap-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between font-tech text-[11px]">
+                    <span className="text-[var(--primary)]">{post.category}</span>
+                    <span className="inline-flex items-center gap-1 text-[var(--ink-muted)]">
+                      <Clock className="w-3 h-3" />
+                      {post.readTime}
+                    </span>
+                  </div>
+                  <h3 className="font-editorial text-2xl font-semibold text-[var(--ink)] leading-snug">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="hover:text-[var(--primary)] transition-colors"
+                    >
+                      {post.title}
+                    </Link>
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[var(--ink-muted)] leading-relaxed">
+                    {post.excerpt}
+                  </p>
+                </div>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--primary)] hover:underline pt-3 border-t border-[var(--outline)]"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  Read Article →
+                </Link>
+              </div>
+            </SpotlightCard>
+          ))}
+        </div>
+      </section>
+
+      {/* 10. CLOSING CTA */}
+      <section className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-4 pb-6">
         <div
           data-r=""
           className="glass rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
@@ -635,17 +686,17 @@ export default function HomePage() {
               Ready When You Are
             </span>
             <h2 className="font-editorial text-4xl sm:text-5xl font-semibold text-[var(--ink)]">
-              Have a project or engineering role in mind?
+              Have a project or partnership in mind?
             </h2>
             <p className="text-sm sm:text-base text-[var(--ink-muted)]">
-              Share what you&apos;re building and get a clear technical plan, timeline, and written
+              Share what you&apos;re building and receive a clear plan, timeline, and written
               estimate within one working day.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-bold shadow-[0_0_32px_rgba(79,70,229,0.45)] transition-colors"
+              className="btn-sheen inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-bold shadow-[0_0_32px_rgba(79,70,229,0.42)]"
             >
               <span>Book a Call or Request Estimate</span>
               <ArrowUpRight className="w-4 h-4" />

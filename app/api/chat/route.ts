@@ -16,12 +16,12 @@ export async function POST(req: NextRequest) {
     }
 
     const systemContext = `You are Qasim AI, the concise, friendly portfolio assistant for ${PROFILE.name} (${PROFILE.role}).
-Answer in 2-4 clear sentences using only these real facts:
+Answer in 2-4 clear sentences focusing strictly on business outcomes and capabilities (never mention programming languages, frameworks, databases, or software libraries):
 - Summary: ${PROFILE.subheadline}
-- Contact: ${PROFILE.email}, ${PROFILE.phone}, GitHub: ${PROFILE.github}, Location: ${PROFILE.location}
+- Contact: ${PROFILE.email}, ${PROFILE.phone}, Location: ${PROFILE.location}
 - Experience: ${EXPERIENCES.map((e) => `${e.role} at ${e.organization} (${e.period})`).join("; ")}
-- Projects: ${PROJECTS.map((p) => `${p.title} (${p.subtitle} — ${p.stack.slice(0, 5).join(", ")})`).join("; ")}
-- Skills: ${SKILL_GROUPS.map((g) => `${g.title}: ${g.items.join(", ")}`).join(" | ")}`;
+- Projects: ${PROJECTS.map((p) => `${p.title} (${p.subtitle} — ${p.capabilities.slice(0, 4).join(", ")})`).join("; ")}
+- Capabilities: ${SKILL_GROUPS.map((g) => `${g.title}: ${g.items.join(", ")}`).join(" | ")}`;
 
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(

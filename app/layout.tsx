@@ -9,6 +9,7 @@ import { Navbar } from "@/components/portfolio/Navbar";
 import { Footer } from "@/components/portfolio/Footer";
 import { Showcase3DModal } from "@/components/portfolio/Showcase3DModal";
 import { AiAssistant } from "@/components/portfolio/AiAssistant";
+import { PageTransition } from "@/components/portfolio/PageTransition";
 
 const yrsa = Yrsa({
   subsets: ["latin"],
@@ -41,21 +42,19 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${PROFILE.name} — ${PROFILE.role} | Next.js, TypeScript & Laravel`,
+    default: `${PROFILE.name} — ${PROFILE.role}`,
     template: `%s | ${PROFILE.name}`,
   },
   description: PROFILE.subheadline,
   manifest: "/site.webmanifest",
   keywords: [
     "Muhammad Qasim",
-    "Full-Stack Software Engineer",
-    "Next.js 16",
-    "React 19",
-    "TypeScript",
-    "Laravel 13",
-    "MERN Stack",
-    "Multi-Gateway Payments",
-    "Duffel Air API",
+    "Software Engineer",
+    "Web Platforms",
+    "Global Commerce",
+    "Travel Booking Portals",
+    "Real-Time Marketplaces",
+    "AI Solutions",
     "SafeX Solution",
     "Peshawar",
   ],
@@ -101,7 +100,7 @@ const jsonLd = {
         "@type": "CollegeOrUniversity",
         name: "Islamia College University, Peshawar",
       },
-      sameAs: [PROFILE.github, PROFILE.safexProfile],
+      sameAs: [PROFILE.safexProfile],
     },
     {
       "@type": "WebSite",
@@ -134,7 +133,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SplashScreen />
           <SmoothScrollProvider>
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1">
+              <PageTransition>{children}</PageTransition>
+            </main>
             <Footer />
             <Showcase3DModal />
             <AiAssistant />

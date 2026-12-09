@@ -6,7 +6,7 @@ import { Launch3DButton } from "@/components/portfolio/Launch3DButton";
 export const metadata: Metadata = {
   title: "Projects & Case Studies",
   description:
-    "Explore production full-stack platforms built by Muhammad Qasim: AeroDesk, ATV Roatan, KissanMandi, Numetrical UK, Khadija Boutique, Qayam, FINDiT, and Gemini AI PWA.",
+    "Explore production digital platforms delivered by Muhammad Qasim: AeroDesk, ATV Roatan, KissanMandi, Numetrical UK, Khadija Boutique, Qayam, FINDiT, and Smart AI Assistant.",
 };
 
 export default function ProjectsPage() {
@@ -21,11 +21,11 @@ export default function ProjectsPage() {
             Projects &amp; Case Studies.
           </h1>
           <p className="text-base text-[var(--ink-muted)] leading-relaxed">
-            Real client platforms, B2B aviation portals, multi-gateway payment engines, real-time
-            WebSocket marketplaces, and AI web applications shipped into production.
+            Live client platforms, B2B aviation portals, global multi-provider commerce engines,
+            real-time marketplaces, and intelligent customer assistants shipped into production.
           </p>
         </div>
-        <Launch3DButton label="Explore in 3D WebGL →" />
+        <Launch3DButton label="Explore in 3D Showcase →" />
       </header>
 
       <ProjectExplorer />

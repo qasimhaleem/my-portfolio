@@ -10,9 +10,9 @@ import {
 } from "@/data/portfolio";
 
 export const metadata: Metadata = {
-  title: "About & Resume",
+  title: "About & Profile",
   description:
-    "Full-Stack Software Engineer biography, experience at Aadil Digital Apex and SafeX Solution, NAVTTC Grade A+ certification, education, and downloadable CV.",
+    "Biography, career experience at Aadil Digital Apex and SafeX Solution, national Grade A+ distinction, education, and downloadable CV of Muhammad Qasim.",
 };
 
 export default function AboutPage() {
@@ -28,7 +28,7 @@ export default function AboutPage() {
             {PROFILE.name}
           </h1>
           <p className="font-tech text-xs sm:text-sm text-[var(--cyan)]">
-            {PROFILE.role} · MERN Stack, Next.js 16, TypeScript &amp; Laravel 13
+            {PROFILE.role} · Custom Web Platforms, Global Commerce &amp; AI Solutions
           </p>
           <p className="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed max-w-2xl">
             {PROFILE.subheadline}
@@ -147,7 +147,7 @@ export default function AboutPage() {
       {/* Skills Matrix */}
       <section className="space-y-5">
         <h2 className="font-editorial text-3xl font-semibold text-[var(--ink)]">
-          Full Technical Stack
+          Core Capabilities
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {SKILL_GROUPS.map((g) => (

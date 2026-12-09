@@ -3,15 +3,15 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Layers } from "lucide-react";
-import { GitHubIcon } from "./GitHubIcon";
 import { PROJECTS, type ProjectItem } from "@/data/portfolio";
+import { SpotlightCard } from "./SpotlightCard";
 
 const CATEGORIES: Array<"All" | ProjectItem["category"]> = [
   "All",
-  "Real-Time & SaaS",
+  "Real-Time Marketplaces",
   "Payments & Commerce",
-  "Full-Stack",
-  "AI & Utilities",
+  "Web Platforms",
+  "AI & Smart Tools",
 ];
 
 export function ProjectExplorer() {
@@ -24,8 +24,11 @@ export function ProjectExplorer() {
 
   return (
     <div className="space-y-8">
-      {/* Category Filter Pills (SafeX-style filterable grid) */}
-      <div className="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter projects by category">
+      <div
+        className="flex flex-wrap items-center gap-2.5"
+        role="group"
+        aria-label="Filter projects by category"
+      >
         {CATEGORIES.map((cat) => {
           const isOn = active === cat;
           const count =
@@ -50,90 +53,70 @@ export function ProjectExplorer() {
         })}
       </div>
 
-      {/* Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
         {filtered.map((project, idx) => (
-          <article
+          <SpotlightCard
             key={project.slug}
-            className="surface-card rounded-2xl overflow-hidden flex flex-col justify-between group"
+            className="rounded-2xl overflow-hidden group"
           >
-            {/* Dynamic Brand Visual Header */}
-            <div
-              className="relative h-44 p-6 flex flex-col justify-between overflow-hidden"
-              style={{
-                background: `linear-gradient(135deg, ${project.accentFrom}28 0%, ${project.accentTo}18 55%, var(--surface-card) 100%)`,
-              }}
-            >
+            <article className="flex flex-col justify-between h-full">
               <div
-                className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full blur-3xl opacity-45 group-hover:opacity-70 transition-opacity"
+                className="relative h-44 p-6 flex flex-col justify-between overflow-hidden"
                 style={{
-                  background: `radial-gradient(circle, ${project.accentTo}, ${project.accentFrom})`,
+                  background: `linear-gradient(135deg, ${project.accentFrom}28 0%, ${project.accentTo}18 55%, var(--surface-card) 100%)`,
                 }}
-              />
-              <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className="font-tech text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--surface)]/80 border border-[var(--outline)] text-[var(--ink)]">
-                  {String(idx + 1).padStart(2, "0")} · {project.category}
-                </span>
-                <span className="font-tech text-[11px] text-[var(--ink-muted)]">
-                  {project.year}
-                </span>
+              >
+                <div
+                  className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full blur-3xl opacity-45 group-hover:opacity-70 transition-opacity"
+                  style={{
+                    background: `radial-gradient(circle, ${project.accentTo}, ${project.accentFrom})`,
+                  }}
+                />
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <span className="font-tech text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-[var(--surface)]/85 border border-[var(--outline)] text-[var(--ink)]">
+                    {String(idx + 1).padStart(2, "0")} · {project.category}
+                  </span>
+                  <span className="font-tech text-[11px] text-[var(--ink-muted)]">
+                    {project.year}
+                  </span>
+                </div>
+                <div className="relative z-10 flex items-end justify-between gap-3">
+                  <div>
+                    <p className="font-tech text-[11px] text-[var(--primary)]">
+                      {project.clientOrContext}
+                    </p>
+                    <h3 className="font-editorial text-3xl font-semibold text-[var(--ink)] leading-tight">
+                      {project.title}
+                    </h3>
+                  </div>
+                  <Layers className="w-6 h-6 opacity-40 shrink-0 text-[var(--ink)]" />
+                </div>
               </div>
-              <div className="relative z-10 flex items-end justify-between gap-3">
-                <div>
-                  <p className="font-tech text-[11px] text-[var(--primary)]">
-                    {project.clientOrContext}
+
+              <div className="p-6 flex-1 flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <p className="text-sm font-semibold text-[var(--ink)]">
+                    {project.subtitle}
                   </p>
-                  <h3 className="font-editorial text-3xl font-semibold text-[var(--ink)] leading-tight">
-                    {project.title}
-                  </h3>
+                  <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
+                    {project.summary}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {project.capabilities.map((cap) => (
+                      <span
+                        key={cap}
+                        className="font-tech text-[11px] px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--outline)] text-[var(--ink-muted)]"
+                      >
+                        {cap}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <Layers className="w-6 h-6 opacity-40 shrink-0 text-[var(--ink)]" />
-              </div>
-            </div>
 
-            {/* Body */}
-            <div className="p-6 flex-1 flex flex-col justify-between gap-5">
-              <div className="space-y-3">
-                <p className="text-sm font-semibold text-[var(--ink)]">
-                  {project.subtitle}
-                </p>
-                <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
-                  {project.summary}
-                </p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {project.stack.slice(0, 6).map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-tech text-[11px] px-2.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--outline)] text-[var(--ink-muted)]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  {project.stack.length > 6 && (
-                    <span className="font-tech text-[11px] px-2.5 py-1 rounded-full text-[var(--primary)]">
-                      +{project.stack.length - 6} more
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-[var(--outline)] flex flex-wrap items-center justify-between gap-3">
-                <span className="font-tech text-[11px] text-[#10B981]">
-                  {project.impactMetric}
-                </span>
-                <div className="flex items-center gap-3">
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.title} GitHub`}
-                      className="inline-flex items-center gap-1 text-xs text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                    >
-                      <GitHubIcon className="w-3.5 h-3.5" />
-                      Code
-                    </a>
-                  )}
+                <div className="pt-4 border-t border-[var(--outline)] flex flex-wrap items-center justify-between gap-3">
+                  <span className="font-tech text-[11px] font-semibold text-[var(--emerald)]">
+                    {project.impactMetric}
+                  </span>
                   <Link
                     href={`/projects/${project.slug}`}
                     className="inline-flex items-center gap-1 text-xs font-bold text-[var(--primary)] hover:underline"
@@ -143,8 +126,8 @@ export function ProjectExplorer() {
                   </Link>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </SpotlightCard>
         ))}
       </div>
     </div>

@@ -42,7 +42,7 @@ export function ContactBookingClient() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [service, setService] = useState("Full-Stack Web App / SaaS");
+  const [service, setService] = useState("Custom Web Platform & Portal");
   const [budget, setBudget] = useState("$1,000 – $5,000");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // Honeypot spam trap
@@ -305,11 +305,11 @@ export function ContactBookingClient() {
               onChange={(e) => setService(e.target.value)}
               className="w-full rounded-xl border border-[var(--outline)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--primary)]"
             >
-              <option>Full-Stack Web App / SaaS</option>
-              <option>Multi-Gateway Payments &amp; E-Commerce</option>
-              <option>Real-Time WebSocket / AI Platform</option>
-              <option>Technical SEO &amp; Performance Migration</option>
-              <option>Remote Full-Time / Contract Role</option>
+              <option>Custom Web Platform &amp; Portal</option>
+              <option>Payments &amp; E-Commerce Storefront</option>
+              <option>Real-Time Booking &amp; AI Solution</option>
+              <option>Website Redesign &amp; Search Growth</option>
+              <option>Remote Full-Time / Partner Role</option>
             </select>
           </div>
           <div className="space-y-1.5">

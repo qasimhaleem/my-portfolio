@@ -61,9 +61,9 @@ export function Showcase3DModal() {
       <div className="flex items-center justify-between px-4 sm:px-6 h-14 border-b border-white/10 bg-[#13121b]/95 backdrop-blur-md">
         <div className="flex items-center gap-2.5 text-sm text-white">
           <Box className="w-4 h-4 text-[#1fb5ff]" />
-          <span className="font-semibold">3D WebGL Project Showcase</span>
+          <span className="font-semibold">Interactive 3D Project Showcase</span>
           <span className="hidden sm:inline font-tech text-xs text-[#c3c0ff]/80">
-            Three.js · Custom GLSL · Web Audio
+            Scroll to descend · Click any project to inspect
           </span>
         </div>
         <div className="flex items-center gap-2.5">

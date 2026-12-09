@@ -46,7 +46,7 @@ interface SpeechRecEvent {
 
 const DEFAULT_SUGGESTIONS = [
   "Show your best projects",
-  "What is your tech stack?",
+  "What services do you offer?",
   "Tell me about AeroDesk & ATV Roatan",
   "How can I hire or contact you?",
 ];
@@ -56,14 +56,14 @@ function localPortfolioBrain(raw: string): { text: string; cards?: ActionCard[];
 
   if (/\b(hi|hello|hey|salam|assalam|aoa|good morning|good evening)\b/.test(q) && q.length < 35) {
     return {
-      text: `Hi! I'm Qasim's AI portfolio assistant. Ask me about Muhammad Qasim's production projects (AeroDesk, ATV Roatan, KissanMandi), tech stack, experience, or how to book a call.`,
+      text: `Hi! I'm Qasim's AI assistant. Ask me about Muhammad Qasim's live client projects (AeroDesk, ATV Roatan, KissanMandi), services, leadership, or how to book a discovery call.`,
       sug: DEFAULT_SUGGESTIONS,
     };
   }
 
-  if (/\b(3d|webgl|three|demo|showcase)\b/.test(q)) {
+  if (/\b(3d|demo|showcase)\b/.test(q)) {
     return {
-      text: `You can explore all 8 of Muhammad Qasim's production platforms inside the interactive Three.js 3D WebGL cylinder right here — complete with custom shaders, raycasting, and ambient audio.`,
+      text: `You can explore all 8 of Muhammad Qasim's production platforms inside the interactive 3D project showcase right here — click any glowing screen to inspect its outcomes.`,
       cards: [{ type: "demo" }],
       sug: ["Show your best projects", "Download CV"],
     };
@@ -71,51 +71,50 @@ function localPortfolioBrain(raw: string): { text: string; cards?: ActionCard[];
 
   if (/\b(cv|resume|pdf|download)\b/.test(q)) {
     return {
-      text: `Here is Muhammad Qasim's latest 2026 Full-Stack Software Engineer CV (PDF) covering Aadil Digital Apex, SafeX Solution Team Lead, NAVTTC Grade A+, and all production projects.`,
+      text: `Here is Muhammad Qasim's official 2026 Curriculum Vitae covering Aadil Digital Apex, SafeX Solution Team Leadership, national Grade A+ distinction, and live client platforms.`,
       cards: [{ type: "cv" }],
     };
   }
 
-  if (/\b(aerodesk|flight|duffel|airline|ocr|passport|mrz)\b/.test(q)) {
-    const p = PROJECTS[0];
+  if (/\b(aerodesk|flight|airline|passport|travel)\b/.test(q)) {
     return {
-      text: `**AeroDesk** is a B2B travel agency portal built with ${p.stack.slice(0, 6).join(", ")}. It connects live to Duffel Air API v2 for PNR/e-ticket issuance, interactive seat maps, and a WebRTC + Tesseract.js Live Camera Passport MRZ OCR scanner (60+ countries), deployed on Wasmer Edge WASI + TiDB Cloud.`,
+      text: `**AeroDesk** is a B2B travel agency booking and operations portal supporting live multi-cabin flight search, instant e-ticket issuance, interactive aircraft seat maps, live camera passport scanning across 60+ countries, and 30-day revenue analytics.`,
       cards: [{ type: "projects" }, { type: "demo" }],
     };
   }
 
-  if (/\b(atv|roatan|payment|stripe|paypal|pixelpay|hmac)\b/.test(q)) {
+  if (/\b(atv|roatan|payment|checkout|commerce|store|shop)\b/.test(q)) {
     return {
-      text: `**ATV Roatan** (built at Aadil Digital Apex) is a live tour booking & multi-gateway commerce platform unifying **PixelPay 3DS**, **PayPal Orders v2**, and **Stripe PaymentIntents** with timing-safe HMAC-SHA256/512 verification, idempotent webhooks, a 12-module Edge-protected CMS, and 80+ 301 SEO redirects.`,
+      text: `**ATV Roatan** (delivered at Aadil Digital Apex) is a live tour booking & commerce platform unifying three global payment providers with tamper-proof pricing, Pay Now and Reserve Later options, a 12-module operations console, and 80+ preserved search links.`,
       cards: [{ type: "projects" }, { type: "contact" }],
     };
   }
 
-  if (/\b(kissan|mandi|auction|socket|urdu|rtl|geo)\b/.test(q)) {
+  if (/\b(kissan|mandi|auction|market|urdu)\b/.test(q)) {
     return {
-      text: `**KissanMandi** is a real-time zero-commission agricultural marketplace across 25+ Pakistani districts with Socket.io live bidding rooms, MongoDB 2dsphere geospatial search, 3-role RBAC with JWT rotation, and bilingual English/Urdu RTL i18n.`,
+      text: `**KissanMandi** is a real-time zero-commission agricultural trading exchange across 25+ districts featuring timed live produce auctions, location-based discovery, an 11% savings calculator, and bilingual English & Urdu support.`,
       cards: [{ type: "projects" }],
     };
   }
 
   if (/\b(project|work|portfolio|built|case study|apps)\b/.test(q)) {
     return {
-      text: `Muhammad Qasim has shipped 8+ production platforms including **AeroDesk** (Duffel Air v2 + Passport OCR), **ATV Roatan** (3-gateway HMAC payments), **KissanMandi** (Socket.io live auctions), **Numetrical UK** (Next.js 16 local SEO), **Khadija Boutique** (Laravel 13 + IBFT/COD), **Qayam**, **FINDiT** (NAVTTC A+ capstone), and a **Gemini AI Chatbot PWA**.`,
+      text: `Muhammad Qasim has shipped 8+ production platforms including **AeroDesk** (live aviation booking & passport scanning), **ATV Roatan** (3-provider travel commerce), **KissanMandi** (real-time agricultural auctions), **Numetrical UK** (commercial trades platform), **Khadija Boutique** (editorial storefront), **Qayam**, **FINDiT**, and a **Smart AI Assistant**.`,
       cards: [{ type: "projects" }, { type: "demo" }],
-      sug: ["Tell me about AeroDesk & ATV Roatan", "What is your tech stack?"],
+      sug: ["Tell me about AeroDesk & ATV Roatan", "What services do you offer?"],
     };
   }
 
-  if (/\b(skill|stack|tech|next|react|laravel|node|mongo|sql|php|ai|gsap|three)\b/.test(q)) {
-    const summary = SKILL_GROUPS.map((g) => `${g.title}: ${g.items.slice(0, 5).join(", ")}`).join(" | ");
+  if (/\b(skill|service|offer|expertise|build|capability|solution)\b/.test(q)) {
+    const summary = SKILL_GROUPS.map((g) => `${g.title}: ${g.items.slice(0, 3).join(", ")}`).join(" | ");
     return {
-      text: `Muhammad Qasim's core stack spans **Next.js 16, React 19, TypeScript, Node.js/Express, Laravel 13 (PHP 8.3+), MongoDB, PostgreSQL, TiDB Cloud, Stripe/PayPal/PixelPay, Duffel Air API v2, Socket.io, Google Gemini API, and GSAP/Lenis/Three.js**. Summary — ${summary}.`,
-      cards: [{ type: "cv" }],
+      text: `Muhammad Qasim specializes in complete **Custom Web Platforms, Global Multi-Provider Checkout & E-Commerce, Real-Time Booking & AI Experiences, and Search-Safe Website Launches**. Highlights — ${summary}.`,
+      cards: [{ type: "cv" }, { type: "contact" }],
       sug: ["Show your best projects", "How can I hire or contact you?"],
     };
   }
 
-  if (/\b(experience|job|company|safex|aadil|navttc|intern|education|university|icp)\b/.test(q)) {
+  if (/\b(experience|job|company|safex|aadil|intern|education|university|icp)\b/.test(q)) {
     const exp = EXPERIENCES.map((e) => `${e.role} at ${e.organization} (${e.period})`).join("; ");
     return {
       text: `Muhammad Qasim is pursuing a BS in Computer Science at **Islamia College University, Peshawar (ICP)** (Expected 2027). Experience: ${exp}.`,
@@ -131,7 +130,7 @@ function localPortfolioBrain(raw: string): { text: string; cards?: ActionCard[];
   }
 
   return {
-    text: `I can walk you through Muhammad Qasim's production projects (**AeroDesk**, **ATV Roatan**, **KissanMandi**, **Numetrical**, **Khadija Boutique**), full-stack skills (Next.js 16, Laravel 13, Payments, AI), 3D showcase, or help you book a call. What would you like to explore?`,
+    text: `I can walk you through Muhammad Qasim's production projects (**AeroDesk**, **ATV Roatan**, **KissanMandi**, **Numetrical**, **Khadija Boutique**), services, 3D showcase, or help you book a call. What would you like to explore?`,
     cards: [{ type: "projects" }, { type: "contact" }],
     sug: DEFAULT_SUGGESTIONS,
   };
@@ -185,7 +184,7 @@ export function AiAssistant() {
     setMessages([
       {
         role: "assistant",
-        text: `Hi! I'm **Qasim AI**. Ask me about Muhammad Qasim's full-stack projects, multi-gateway payments, Laravel 13 & Next.js 16 experience, or start a live voice conversation.`,
+        text: `Hi! I'm **Qasim AI**. Ask me about Muhammad Qasim's live client projects, global payment solutions, services, or start a live voice conversation.`,
       },
     ]);
     return () => {
@@ -389,7 +388,7 @@ export function AiAssistant() {
     animateOrb();
 
     const greeting =
-      "Hi! I'm Qasim's AI assistant. Ask me about his full-stack projects, skills, or how to book a call.";
+      "Hi! I'm Qasim's AI assistant. Ask me about his client projects, services, or how to book a call.";
     setVoiceStatus("speaking");
     setVoiceCaption(greeting);
     await speakText(greeting);
@@ -582,7 +581,7 @@ export function AiAssistant() {
                 <AudioLines className="w-10 h-10 text-white" />
               </button>
               <p className="text-xs text-white/80 min-h-[42px] max-w-xs line-clamp-3">
-                {voiceCaption || "Speak naturally — ask about projects, tech stack, or booking."}
+                {voiceCaption || "Speak naturally — ask about projects, services, or booking."}
               </p>
               <div className="flex items-center gap-3">
                 <button
@@ -731,7 +730,7 @@ export function AiAssistant() {
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask about projects, stack, hiring…"
+                  placeholder="Ask about projects, services, booking…"
                   aria-label="Message Qasim AI"
                   className="flex-1 bg-[var(--surface)] border border-[var(--outline)] rounded-xl px-3 py-2 text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--primary)]"
                 />

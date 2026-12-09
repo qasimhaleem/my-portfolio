@@ -2,7 +2,7 @@ export interface ProjectItem {
   slug: string;
   title: string;
   subtitle: string;
-  category: "Full-Stack" | "Payments & Commerce" | "Real-Time & SaaS" | "AI & Utilities";
+  category: "Web Platforms" | "Payments & Commerce" | "Real-Time Marketplaces" | "AI & Smart Tools";
   year: string;
   featured: boolean;
   clientOrContext: string;
@@ -10,11 +10,9 @@ export interface ProjectItem {
   impactMetric: string;
   accentFrom: string;
   accentTo: string;
-  stack: string[];
+  capabilities: string[];
   highlights: string[];
-  architecture: string[];
-  liveUrl?: string;
-  githubUrl?: string;
+  outcomes: string[];
 }
 
 export interface ExperienceItem {
@@ -28,7 +26,7 @@ export interface ExperienceItem {
   link?: string;
 }
 
-export interface SkillGroup {
+export interface CapabilityGroup {
   id: string;
   title: string;
   tagline: string;
@@ -64,46 +62,81 @@ export interface RecognitionItem {
   link?: string;
 }
 
+export interface EngagementPackage {
+  name: string;
+  badge: string;
+  timeline: string;
+  idealFor: string;
+  featured?: boolean;
+  deliverables: string[];
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface CapabilityBar {
+  name: string;
+  category: string;
+  level: number;
+  note: string;
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  category: string;
+  date: string;
+  readTime: string;
+  accentFrom: string;
+  accentTo: string;
+  excerpt: string;
+  tags: string[];
+  sections: Array<{
+    heading: string;
+    paragraphs: string[];
+    takeawayTitle?: string;
+    takeawayPoints?: string[];
+  }>;
+}
+
 export const PROFILE = {
   name: "Muhammad Qasim",
   initials: "MQ",
-  role: "Full-Stack Software Engineer",
-  headline: "Architecting Resilient Full-Stack Platforms & Expressive Interfaces.",
+  role: "Digital Product & Software Engineer",
+  headline: "Building High-Converting Digital Platforms & Reliable Business Systems.",
   subheadline:
-    "Full-Stack Software Engineer at Aadil Digital Apex specializing in Next.js (App Router), React 19, TypeScript, Node.js/Express, and Laravel 13 — shipping multi-gateway payment systems, live airline booking APIs, real-time WebSocket auctions, and AI web applications.",
+    "Software Engineer at Aadil Digital Apex crafting complete production websites, multi-gateway checkout systems, live travel booking portals, real-time marketplaces, and intelligent customer experiences for businesses worldwide.",
   location: "Peshawar, Pakistan (Remote Worldwide)",
   timezone: "PKT (UTC+5)",
   availability: "Available for select 2026 projects & remote roles",
   email: "mrqasimhaleem@gmail.com",
   phone: "+92 303 8843954",
   whatsapp: "https://wa.me/923038843954",
-  github: "https://github.com/qasimhaleem",
   safexProfile: "https://safexsolutions.com/skilled-students",
   cvUrl: "/Muhammad_Qasim_CV.pdf",
   stats: [
     { label: "Production Platforms", value: 12, suffix: "+", decimals: 0 },
-    { label: "Payment & Air APIs", value: 4, suffix: "+", decimals: 0 },
-    { label: "NAVTTC MERN Grade", value: 100, suffix: "% A+", decimals: 0 },
-    { label: "SEO 301 Redirects Shipped", value: 80, suffix: "+", decimals: 0 },
-    { label: "Countries / Markets Served", value: 3, suffix: "+", decimals: 0 },
-    { label: "Core Stack Technologies", value: 25, suffix: "+", decimals: 0 },
+    { label: "Payment & Booking Flows", value: 4, suffix: "+", decimals: 0 },
+    { label: "National Program Grade", value: 100, suffix: "% A+", decimals: 0 },
+    { label: "Search Links Preserved", value: 80, suffix: "+", decimals: 0 },
+    { label: "Global Markets Served", value: 3, suffix: "+", decimals: 0 },
+    { label: "Core Solution Areas", value: 16, suffix: "+", decimals: 0 },
   ],
   marqueeItems: [
-    "Next.js 16 (App Router)",
-    "React 19",
-    "TypeScript",
-    "Laravel 13 & PHP 8.3+",
-    "Node.js & Express",
-    "Multi-Gateway Payments",
-    "Stripe · PayPal · PixelPay",
-    "Duffel Air API v2",
-    "Socket.io Real-Time",
-    "MongoDB & PostgreSQL",
-    "TiDB Cloud & Prisma",
-    "Google Gemini & OpenAI",
-    "WebRTC & Tesseract OCR",
-    "GSAP · Lenis · Three.js",
-    "Technical SEO & JSON-LD",
+    "Custom Web Platforms",
+    "Software Engineering",
+    "Multi-Gateway Checkout",
+    "Travel & Aviation Portals",
+    "Real-Time Marketplaces",
+    "Interactive 3D Experiences",
+    "AI Assistants & Automation",
+    "E-Commerce Storefronts",
+    "Operations Dashboards",
+    "Search Visibility & Growth",
+    "Security & Fraud Prevention",
+    "Global Cloud Delivery",
   ],
 };
 
@@ -112,38 +145,33 @@ export const PROJECTS: ProjectItem[] = [
     slug: "aerodesk-b2b-travel-portal",
     title: "AeroDesk",
     subtitle: "B2B Travel Agency Flight Booking & Operations Portal",
-    category: "Real-Time & SaaS",
+    category: "Real-Time Marketplaces",
     year: "2026",
     featured: true,
-    clientOrContext: "Production B2B Aviation SaaS",
+    clientOrContext: "Production B2B Aviation Platform",
     summary:
-      "End-to-end B2B travel agency portal integrated directly with Duffel Air API v2, featuring live multi-cabin flight search, instant airline PNR & e-ticket issuance, interactive aircraft seat maps, and a WebRTC Live Camera Passport MRZ OCR scanner.",
-    impactMetric: "Live GDS API · 13 Pest Tests · Wasmer Edge WASI",
+      "End-to-end B2B travel agency portal enabling live multi-cabin flight search, instant airline ticket issuance, interactive aircraft seat selection, live baggage add-ons, and a built-in live camera passport scanner.",
+    impactMetric: "Live Flight Ticketing · Instant Passport Scanning · Financial Analytics",
     accentFrom: "#4F46E5",
     accentTo: "#1FB5FF",
-    stack: [
-      "Laravel 13",
-      "PHP 8.3/8.5",
-      "Duffel Air API v2",
-      "TiDB Cloud MySQL",
-      "Wasmer WASI",
-      "Tailwind CSS v4",
-      "Alpine.js",
-      "Chart.js",
-      "Tesseract.js OCR",
-      "Pest",
+    capabilities: [
+      "Live Flight Search",
+      "Instant E-Ticketing",
+      "Interactive Seat Maps",
+      "Camera Passport Scanner",
+      "Currency Conversion",
+      "Profit Analytics",
     ],
     highlights: [
-      "Multi-cabin & multi-passenger live flight search with instant airline PNR & single-page A4 print e-ticket issuance.",
-      "Interactive aircraft seat maps with server-side collision prevention, extra baggage ancillaries, and two-step cancellation quote & refund workflows.",
-      "Live Camera Passport MRZ OCR Scanner using WebRTC getUserMedia, client-side Tesseract.js v5, and a custom ICAO TD3 parser mapping 60+ country codes into the Traveler CRM.",
-      "Real-time multi-provider FX engine (PKR conversion), dynamic agency markup rules, and single-query SQL conditional aggregation analytics dashboards.",
+      "Multi-cabin and multi-passenger live flight search with instant reservation codes and print-ready e-tickets.",
+      "Interactive aircraft seat maps with double-booking prevention, extra baggage add-ons, and transparent cancellation quote & refund workflows.",
+      "Instant live-camera passport scanning directly inside the browser supporting 60+ countries to auto-fill traveler profiles in seconds.",
+      "Real-time multi-currency conversion, customizable agency profit markups, and 30-day revenue & carrier analytics dashboards.",
     ],
-    architecture: [
-      "Deployed on Wasmer Edge (WASI) connected over TLS to TiDB Cloud MySQL with composite database indexes and query caching.",
-      "Verified with 13 automated Pest feature tests mocking GDS/airline edge cases, seat holds, and refund calculations.",
+    outcomes: [
+      "Eliminated slow manual passport typing and reduced booking errors for busy travel desk agents.",
+      "Verified across real-world booking, seat hold, and refund scenarios for dependable daily agency operations.",
     ],
-    githubUrl: "https://github.com/qasimhaleem",
   },
   {
     slug: "atv-roatan-multi-gateway-commerce",
@@ -154,246 +182,223 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
     clientOrContext: "Aadil Digital Apex · Live Travel Commerce",
     summary:
-      "High-conversion tour booking and travel commerce engine supporting PixelPay (SDK + 3DS Hosted Checkout), PayPal Orders v2, and Stripe PaymentIntents with timing-safe cryptographic HMAC-SHA256/512 verification.",
-    impactMetric: "3 Payment Gateways · 80+ 301 SEO Redirects · 12-Module CMS",
+      "High-conversion tour booking and travel commerce platform uniting three global payment providers with tamper-proof pricing, flexible Pay-Now or Reserve-Later options, a 12-module operations panel, and zero-loss search migration.",
+    impactMetric: "3 Payment Options · 80+ Preserved Search Links · 12-Module Operations",
     accentFrom: "#1E63D6",
     accentTo: "#8B5CFF",
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "Node.js",
-      "MongoDB",
-      "PixelPay 3DS",
-      "PayPal Orders v2",
-      "Stripe PaymentIntents",
-      "HMAC-SHA256/512",
-      "Cloudinary",
-      "Nodemailer",
+    capabilities: [
+      "Multi-Gateway Checkout",
+      "Tamper-Proof Pricing",
+      "Reserve Now, Pay Later",
+      "Digital Gift Cards",
+      "Operations Console",
+      "Search Migration",
     ],
     highlights: [
-      "Engineered multi-gateway checkout supporting Pay Now discounts and Reserve Now, Pay Later card holds across PixelPay, PayPal v2, and Stripe.",
-      "Unified server-side pricing engine preventing client price tampering, timing-safe HMAC-SHA256/512 verification, replay protection, and atomic digital gift card deductions.",
-      "Contributed to a 12-module Edge-protected Admin CMS with tour approval workflows, 8-hour daily-capacity itinerary builder, and 5 dual-recipient HTML email pipelines.",
-      "Delivered 80+ permanent 301 redirects preserving legacy search rankings during platform migration.",
+      "Unified checkout supporting instant Pay Now discounts and Reserve Now, Pay Later bookings across three major international payment providers.",
+      "Tamper-proof pricing calculation, cryptographic payment verification, duplicate-charge protection, and instant digital gift card redemptions.",
+      "12-module operations console covering tour approvals, daily-capacity multi-day itinerary planning, and automated dual-recipient confirmation emails.",
+      "Preserved 80+ legacy web links during redesign so existing Google search rankings stayed intact.",
     ],
-    architecture: [
-      "Idempotent webhook and redirect reconciliation prevents duplicate bookings or double-charging on network retries.",
-      "Server-verified pricing totals guarantee frontend payloads can never manipulate booking amounts or promo codes.",
+    outcomes: [
+      "Protected revenue against price manipulation and network retries during peak tourist booking seasons.",
+      "Streamlined back-office tour scheduling and automated customer + operator email confirmations.",
     ],
   },
   {
     slug: "kissanmandi-realtime-auction-exchange",
     title: "KissanMandi",
     subtitle: "Real-Time Agricultural Marketplace & Auction Exchange",
-    category: "Real-Time & SaaS",
+    category: "Real-Time Marketplaces",
     year: "2026",
     featured: true,
     clientOrContext: "Zero-Commission AgriTech Platform (25+ Districts)",
     summary:
-      "Real-time agricultural trading exchange connecting farmers and buyers across 25+ Pakistani districts with timed produce auctions, live Socket.io bidding rooms, geospatial search, and bilingual English/Urdu RTL support.",
-    impactMetric: "25+ Districts · Real-Time Socket.io · Urdu RTL i18n",
+      "Real-time agricultural trading marketplace connecting farmers and buyers directly across 25+ Pakistani districts with timed live produce auctions, location-based discovery, and bilingual English/Urdu support.",
+    impactMetric: "25+ Districts · Live Bidding Rooms · Bilingual English & Urdu",
     accentFrom: "#0AA57A",
     accentTo: "#1FB5FF",
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Express.js",
-      "MongoDB Atlas",
-      "Socket.io",
-      "2dsphere Geo",
-      "Cloudinary",
-      "i18n / Urdu RTL",
+    capabilities: [
+      "Live Produce Auctions",
+      "Location Discovery",
+      "Farmer & Buyer Portals",
+      "Verification & Safety",
+      "Savings Calculator",
+      "English & Urdu Support",
     ],
     highlights: [
-      "Live Socket.io bidding rooms broadcasting instant newBid and auctionWon events for timed agricultural produce auctions.",
-      "MongoDB 2dsphere geospatial proximity search helping buyers discover nearby harvests across 25+ districts.",
-      "3-role RBAC (Farmer, Buyer, Admin) with dual-token JWT rotation, OTP verification, Cloudinary multi-image uploads with local fallback, and an 11% commission-savings calculator.",
-      "Bilingual English/Urdu RTL internationalization with Punjabi and Sindhi regional support.",
+      "Live timed produce auctions broadcasting real-time bids and instant auction wins across active trading rooms.",
+      "Location-aware search helping wholesale buyers discover fresh nearby harvests across more than 25 districts.",
+      "Dedicated experiences for Farmers, Buyers, and Administrators with phone verification, multi-photo listings, and an 11% commission-savings calculator.",
+      "Full bilingual English and Urdu right-to-left interface with regional language support for wider farmer accessibility.",
     ],
-    architecture: [
-      "Event-driven WebSocket rooms paired with MongoDB geospatial indexes for low-latency regional matching.",
-      "Dual-token JWT rotation and role middleware protect auction creation, bidding, and administrative moderation.",
+    outcomes: [
+      "Removed middleman commissions so farmers retain higher margins while buyers source directly from verified growers.",
+      "Designed for low-friction use across mobile devices in rural and urban markets alike.",
     ],
-    githubUrl: "https://github.com/qasimhaleem",
   },
   {
     slug: "numetrical-uk-property-platform",
     title: "Numetrical Property Services",
-    subtitle: "UK Commercial Property Services & Local SEO Platform",
-    category: "Full-Stack",
+    subtitle: "UK Commercial Property Services & Local Growth Platform",
+    category: "Web Platforms",
     year: "2026",
     featured: false,
     clientOrContext: "Northern England Commercial Trades Client",
     summary:
-      "Production Next.js 16 web platform for a Northern England electrical, plumbing, gas, and renovation firm featuring statically generated regional case studies, moderated client reviews, and UK LocalBusiness JSON-LD SEO.",
-    impactMetric: "6 Trade Landing Pages · 10 SSG Regional Case Studies",
+      "Fast, conversion-focused web platform for a Northern England electrical, plumbing, gas, and renovation firm featuring dedicated trade landing pages, 10 regional case studies, moderated client reviews, and local search optimization.",
+    impactMetric: "6 Trade Pages · 10 Regional Case Studies · Local Search Growth",
     accentFrom: "#F59E0B",
     accentTo: "#EF4444",
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "MongoDB",
-      "Server Actions",
-      "Office 365 SMTP",
-      "JSON-LD SEO",
+    capabilities: [
+      "Service Landing Pages",
+      "Regional Case Studies",
+      "WhatsApp Lead Routing",
+      "Moderated Reviews",
+      "Email Lead Alerts",
+      "Local Search Visibility",
     ],
     highlights: [
-      "6 trade-specific service landing pages and 10 statically generated (generateStaticParams) regional case studies.",
-      "Route-aware WhatsApp conversion CTAs dynamically pre-filling the user's requested trade and service region.",
-      "Moderated MongoDB client review workflow via Next.js Server Actions and Office 365 SMTP transactional lead notifications.",
-      "Structured Schema.org JSON-LD graphs (LocalBusiness, Service, BreadcrumbList) built for regional UK search rankings.",
+      "6 dedicated trade landing pages and 10 regional case studies tailored to Northern England commercial property clients.",
+      "Smart WhatsApp conversion buttons that automatically pre-fill the visitor's requested trade and service area.",
+      "Moderated client testimonial workflow and instant business email notifications for incoming customer inquiries.",
+      "Rich local business metadata engineered to strengthen regional search presence.",
     ],
-    architecture: [
-      "Hybrid static generation + Server Actions keeps TTFB ultra-low while supporting live review moderation and lead intake.",
+    outcomes: [
+      "Instant page loads paired with clear, friction-free inquiry paths increased qualified local commercial leads.",
     ],
-    githubUrl: "https://github.com/qasimhaleem",
   },
   {
     slug: "khadija-boutique-fashion-commerce",
     title: "Khadija Boutique",
-    subtitle: "Editorial Fashion E-Commerce Storefront & Admin Operations",
+    subtitle: "Editorial Fashion Storefront & Operations Console",
     category: "Payments & Commerce",
     year: "2026",
     featured: false,
     clientOrContext: "Aadil Digital Apex Client",
     summary:
-      "9-view editorial fashion storefront and operations console localized for Pakistan with SKU search, slide-out cart, Meezan Bank IBFT receipt verification, Cash on Delivery, and Laravel 13 backend scaffolding.",
-    impactMetric: "9 Storefront Views · IBFT Receipt Verification · Laravel 13",
+      "9-view luxury editorial fashion storefront and operations console tailored for Pakistan, featuring instant product code search, slide-out shopping bag, bank transfer receipt verification, and Cash on Delivery.",
+    impactMetric: "9 Storefront Views · Bank Receipt Verification · Inventory Console",
     accentFrom: "#EC4899",
     accentTo: "#8B5CFF",
-    stack: [
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "Tailwind CSS v4",
-      "Framer Motion",
-      "Laravel 13",
-      "PHP 8.3+",
-      "SQLite",
+    capabilities: [
+      "Editorial Storefront",
+      "Product Code Search",
+      "Slide-Out Cart",
+      "Bank Receipt Verification",
+      "Cash on Delivery",
+      "Order & Stock Console",
     ],
     highlights: [
-      "Editorial fashion storefront with instant SKU search, animated slide-out bag, and dynamic shipping rules.",
-      "Localized Pakistani checkout supporting Meezan Bank IBFT transfer receipt upload/verification and Cash on Delivery.",
-      "Admin order verification & inventory management console backed by Laravel 13 API scaffolding.",
+      "Refined 9-view editorial shopping experience with instant product lookup, smooth slide-out bag, and flexible shipping rules.",
+      "Localized checkout supporting bank transfer receipt uploads with staff verification alongside Cash on Delivery.",
+      "Dedicated operations dashboard for verifying incoming orders and tracking live boutique inventory.",
     ],
-    architecture: [
-      "Decoupled React 19 + Framer Motion frontend paired with Laravel 13 REST scaffolding for scalable production rollout.",
+    outcomes: [
+      "Matched how local shoppers prefer to pay while giving boutique staff clean order verification tools.",
     ],
   },
   {
     slug: "qayam-hostel-discovery-platform",
     title: "Qayam",
     subtitle: "Hostel Discovery & Warden Management Platform",
-    category: "Full-Stack",
+    category: "Web Platforms",
     year: "2026",
     featured: false,
     clientOrContext: "Peshawar / KPK Zero-Commission Housing Portal",
     summary:
-      "Zero-commission hostel discovery and warden management platform for Peshawar/KPK featuring area & map exploration, owner-verified JWT CRUD REST APIs, direct Call/WhatsApp contact, and local geo SEO.",
-    impactMetric: "Zero-Commission · Owner-Verified JWT CRUD · PK-KP Geo SEO",
+      "Zero-commission hostel discovery and warden management portal for Peshawar and KPK featuring neighborhood & map browsing, verified owner room management, direct Call/WhatsApp contact, and regional search visibility.",
+    impactMetric: "Zero-Commission · Verified Owners · Direct Call & WhatsApp",
     accentFrom: "#06B6D4",
     accentTo: "#3B82F6",
-    stack: [
-      "React 19",
-      "Vite",
-      "Tailwind CSS v4",
-      "Express 5",
-      "MongoDB",
-      "JWT",
-      "Vercel",
-      "Render",
+    capabilities: [
+      "Area & Map Discovery",
+      "Verified Warden Portal",
+      "Live Room Availability",
+      "Direct Call & WhatsApp",
+      "Regional Search Visibility",
     ],
     highlights: [
-      "Interactive area & map hostel discovery tailored for students and professionals in Peshawar/KPK.",
-      "Owner-verified JWT REST APIs enabling hostel wardens to manage room availability, rent tiers, and photos.",
-      "Technical SEO with JSON-LD structured data, XML sitemap, and PK-KP regional geo metadata.",
+      "Interactive neighborhood and map browsing designed for university students and working professionals across Peshawar.",
+      "Verified owner portal enabling hostel wardens to update room availability, monthly rent tiers, and property photos.",
+      "Zero-commission direct Call and WhatsApp contact buttons paired with regional search optimization.",
     ],
-    architecture: [
-      "Frontend deployed on Vercel communicating with a stateless Express 5 + MongoDB Atlas backend on Render.",
+    outcomes: [
+      "Helped students find verified hostels quickly without paying broker fees.",
     ],
-    githubUrl: "https://github.com/qasimhaleem",
   },
   {
     slug: "findit-lost-and-found-platform",
     title: "FINDiT",
-    subtitle: "Community Lost & Found Tracking Platform (NAVTTC Grade A+ Capstone)",
-    category: "Full-Stack",
+    subtitle: "Community Lost & Found Tracking Platform",
+    category: "Web Platforms",
     year: "2026",
     featured: false,
-    clientOrContext: "Government of Pakistan NAVTTC Capstone (Grade A+)",
+    clientOrContext: "National Capstone Project (Grade A+ Distinction)",
     summary:
-      "Full-stack lost-and-found tracker with direct browser Cloudinary photo uploads, full-text MongoDB search, computed user trust scores, JSON data export, WhatsApp finder messaging, and hardened rate-limited Express APIs.",
-    impactMetric: "NAVTTC Grade A+ Capstone · Trust Scoring · Hardened API",
+      "Community lost-and-found recovery platform with instant photo uploads, smart keyword & category search, automated user trust scores, portable data exports, and direct finder messaging.",
+    impactMetric: "Grade A+ Distinction · Automated Trust Scores · Abuse Protection",
     accentFrom: "#8B5CFF",
     accentTo: "#4F46E5",
-    stack: [
-      "React 19",
-      "Vite",
-      "Tailwind CSS v4",
-      "Express 5",
-      "MongoDB Atlas",
-      "Cloudinary",
-      "Helmet",
-      "Render",
-      "Vercel",
+    capabilities: [
+      "Instant Photo Uploads",
+      "Smart Search & Filters",
+      "User Trust Scoring",
+      "Direct Finder Messaging",
+      "Abuse & Spam Protection",
     ],
     highlights: [
-      "Direct browser Cloudinary photo uploads with full-text MongoDB search and category/location filtering.",
-      "Computed user trust score algorithm, one-click JSON data export, and direct WhatsApp finder contact.",
-      "Production security hardening with Helmet headers, Express rate limiting, and JWT authentication.",
+      "Fast photo posting with full-text search and category/location filters to reunite lost items with owners.",
+      "Automated user trust scoring, one-click record export, and direct WhatsApp finder contact.",
+      "Built-in request throttling and security hardening to keep community listings safe and reliable.",
     ],
-    architecture: [
-      "Shipped under senior engineering mentorship as the final capstone earning a Grade A+ in NAVTTC PMYSDP Batch III.",
+    outcomes: [
+      "Delivered under senior engineering mentorship as a flagship capstone earning a top Grade A+ distinction.",
     ],
-    githubUrl: "https://github.com/qasimhaleem",
   },
   {
-    slug: "context-aware-gemini-ai-chatbot",
-    title: "AI Chatbot PWA",
-    subtitle: "Context-Aware Generative AI Progressive Web Application",
-    category: "AI & Utilities",
+    slug: "smart-ai-assistant",
+    title: "Smart AI Assistant",
+    subtitle: "Context-Aware Conversational AI Web Application",
+    category: "AI & Smart Tools",
     year: "2026",
     featured: false,
-    clientOrContext: "Generative AI Progressive Web App",
+    clientOrContext: "Installable Conversational AI Experience",
     summary:
-      "Real-time conversational AI Progressive Web App integrating Google AI Studio Gemini API with secure asynchronous backend routing, context retention, and resilient cross-device state handling.",
-    impactMetric: "Google Gemini API · Installable PWA · Context Retention",
+      "Real-time conversational AI web application that remembers conversation context, works smoothly across desktop and mobile like a native app, and routes every request securely.",
+    impactMetric: "Context Retention · App-Like Mobile Experience · Secure Routing",
     accentFrom: "#1FB5FF",
     accentTo: "#10B981",
-    stack: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "Google Gemini API",
-      "PWA",
+    capabilities: [
+      "Natural Conversations",
+      "Context Memory",
+      "Installable Mobile Feel",
+      "Secure Private Routing",
+      "Cross-Device Sync",
     ],
     highlights: [
-      "Secure backend proxy routing keeping Gemini API keys strictly server-side with resilient error recovery.",
-      "Installable Progressive Web App with smooth mobile responsiveness and persistent conversation state.",
+      "Protected server-side routing keeping private credentials hidden while delivering crisp real-time replies.",
+      "Installable mobile-first interface with smooth responsiveness and dependable conversation continuity.",
     ],
-    architecture: [
-      "Asynchronous Express proxy forwarding structured multi-turn conversation history to Google Gemini API.",
+    outcomes: [
+      "Demonstrated practical, business-ready conversational AI tailored for customer support and lead qualification.",
     ],
-    githubUrl: "https://github.com/qasimhaleem",
   },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
     period: "2026 — PRESENT",
-    role: "Full-Stack Software Engineer",
+    role: "Software Engineer",
     organization: "Aadil Digital Apex",
     location: "Remote",
     badge: "Current Role",
     summary:
-      "Architecting and shipping production client platforms end-to-end across Next.js 16, React 19, TypeScript, Node.js/Express, Laravel 13, MongoDB, and MySQL/PostgreSQL.",
+      "Designing, building, and maintaining complete client web platforms, secure multi-provider checkout systems, e-commerce storefronts, and operations consoles for international and local businesses.",
     bullets: [
-      "Engineered multi-gateway payment workflows (PixelPay SDK & 3DS Hosted Checkout, PayPal Orders v2, Stripe PaymentIntents) with timing-safe HMAC-SHA256/512 verification and idempotent webhooks for ATV Roatan.",
-      "Built localized fashion e-commerce storefronts, admin verification consoles, Meezan Bank IBFT and COD checkout flows, and Laravel 13 backends (Khadija Boutique).",
-      "Delivered technical SEO migrations (80+ permanent 301 redirects, Schema.org JSON-LD graphs, dynamic sitemaps) and cloud/VPS deployments.",
+      "Delivered multi-provider payment checkouts with tamper-proof pricing, fraud verification, and flexible Pay-Now or Reserve-Later options for live travel commerce (ATV Roatan).",
+      "Built luxury e-commerce storefronts, staff verification consoles, localized bank transfer and Cash on Delivery checkout flows (Khadija Boutique).",
+      "Executed search-safe website migrations preserving 80+ legacy links, automated customer email pipelines, and reliable cloud deployments.",
     ],
   },
   {
@@ -403,110 +408,102 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Peshawar / Remote",
     badge: "Leadership",
     summary:
-      "Leading the Islamia College University, Peshawar (ICP) student engineering team at SafeX Solution and featured on the SafeX Skilled Students directory.",
+      "Leading the Islamia College University, Peshawar (ICP) student team at SafeX Solution and featured on the official SafeX Skilled Students directory.",
     bullets: [
-      "Coordinate collaborative full-stack development sprints, peer code reviews, and technical skill-building initiatives for ICP developers.",
-      "Recognized and featured as a Skilled Student representing Islamia College University, Peshawar on safexsolutions.com.",
+      "Coordinate collaborative software builds, peer quality reviews, and practical skill-building workshops for university developers.",
+      "Recognized and featured as a Skilled Student representing Islamia College University, Peshawar on SafeX Solution's official directory.",
     ],
     link: "https://safexsolutions.com/skilled-students",
   },
   {
     period: "FEB 2026 — MAY 2026",
-    role: "NAVTTC JavaScript Full-Stack Trainee (MERN, Grade A+)",
+    role: "Software Engineering Trainee (Grade A+)",
     organization: "EncoderBytes Pvt. Ltd.",
     location: "Peshawar",
     badge: "Grade A+",
     summary:
-      "Completed the Government of Pakistan NAVTTC (PMYSDP Batch III) JavaScript Full-Stack (MERN/MEAN) program with an A+ grade, shipping the FINDiT capstone platform.",
+      "Completed an intensive Government of Pakistan national software engineering program with a top Grade A+ distinction, shipping the FINDiT capstone platform.",
     bullets: [
-      "Built RESTful APIs, RBAC authentication workflows, and optimized MongoDB (text & geospatial) and SQL (PostgreSQL/MySQL) schemas with Helmet, rate limiting, and JWT rotation.",
-      "Applied Agile sprint cycles, structured code reviews, and automated verification under senior engineering mentorship.",
+      "Built secure multi-role user systems, high-speed search experiences, and abuse-protected backend services under senior mentorship.",
+      "Practiced disciplined sprint cycles, structured peer reviews, and automated verification to maintain clean, dependable delivery.",
     ],
   },
   {
     period: "MAR 2026 — APR 2026",
-    role: "Full-Stack Developer Intern",
+    role: "Web Development Intern",
     organization: "Code Alpha",
     location: "Remote",
     summary:
-      "Engineered and deployed full-stack web modules end-to-end with server-side business logic and responsive client-side interfaces.",
+      "Built and launched end-to-end web modules pairing clean server logic with responsive, smooth user interfaces.",
     bullets: [
-      "Improved runtime responsiveness and load performance through structured state management, lazy loading, and optimized database queries.",
+      "Boosted responsiveness and page speed through streamlined data loading and clean architecture in remote team workflows.",
     ],
   },
 ];
 
-export const SKILL_GROUPS: SkillGroup[] = [
+export const SKILL_GROUPS: CapabilityGroup[] = [
   {
-    id: "frontend",
-    title: "Frontend, UI & Motion",
-    tagline: "Editorial interfaces, high-FPS choreography, and accessible design systems.",
+    id: "experience",
+    title: "Web Design, Motion & User Experience",
+    tagline: "Editorial interfaces, fluid choreography, and accessible experiences on every screen.",
     accent: "#4F46E5",
     items: [
-      "React 19",
-      "Next.js 16 (App Router)",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "shadcn/ui",
-      "GSAP + ScrollTrigger",
-      "Lenis Smooth Scroll",
-      "Three.js / WebGL",
-      "Framer Motion",
-      "Alpine.js",
-      "Chart.js",
-      "PWA & i18n / RTL",
+      "Responsive Web Platforms",
+      "Editorial Brand Layouts",
+      "Interactive Motion Design",
+      "Smooth Inertial Scrolling",
+      "Interactive 3D Showcases",
+      "Dark & Light Mode Craft",
+      "Mobile-First Accessibility",
+      "Bilingual & Regional Layouts",
     ],
   },
   {
-    id: "backend",
-    title: "Backend, APIs & Security",
-    tagline: "Cryptographic payment proofs, WebSockets, and multi-role access control.",
+    id: "commerce",
+    title: "Payments, Bookings & E-Commerce",
+    tagline: "Revenue-ready checkout flows designed to maximize conversion and stop tampering.",
     accent: "#1FB5FF",
     items: [
-      "Node.js",
-      "Express.js (v4/v5)",
-      "Laravel 13 (PHP 8.3/8.5)",
-      "RESTful APIs",
-      "Socket.io (WebSockets)",
-      "Prisma & Eloquent ORM",
-      "JWT Rotation & RBAC",
-      "Webhooks & Idempotency",
-      "HMAC-SHA256/512",
-      "Helmet & Rate Limiting",
+      "Multi-Provider Global Checkout",
+      "Tamper-Proof Pricing Logic",
+      "Reserve Now, Pay Later Flows",
+      "Digital Gift Cards & Promos",
+      "Bank Transfer Verification",
+      "Cash on Delivery Workflows",
+      "Live Flight & Tour Reservations",
+      "Automated Confirmation Emails",
     ],
   },
   {
-    id: "payments-ai",
-    title: "Payments, GDS & AI Integrations",
-    tagline: "Real-world revenue pipelines, aviation APIs, OCR, and generative AI.",
+    id: "realtime-ai",
+    title: "Real-Time Systems, AI & Automation",
+    tagline: "Smart tools that engage visitors instantly and save teams hours every week.",
     accent: "#8B5CFF",
     items: [
-      "Stripe PaymentIntents",
-      "PayPal Orders v2",
-      "PixelPay SDK & 3DS",
-      "Duffel Air API v2",
-      "Google Gemini API",
-      "OpenAI API",
-      "Tesseract.js OCR",
-      "WebRTC & Web Speech API",
-      "Nodemailer / Office 365 SMTP",
+      "AI Chat & Voice Assistants",
+      "Live Bidding & Auction Rooms",
+      "Instant Camera Document Scanning",
+      "Location-Aware Discovery",
+      "Interactive Analytics Dashboards",
+      "Automated Lead Qualification",
+      "Role-Based Staff Consoles",
+      "Custom Workflow Integrations",
     ],
   },
   {
-    id: "data-cloud",
-    title: "Databases, Cloud & Technical SEO",
-    tagline: "Edge deployment, geospatial queries, automated tests, and Schema.org SEO.",
+    id: "reliability",
+    title: "Security, Speed & Search Growth",
+    tagline: "Fast, protected, search-visible platforms built for long-term business growth.",
     accent: "#10B981",
     items: [
-      "MongoDB Atlas & 2dsphere Geo",
-      "MySQL / TiDB Cloud (TLS)",
-      "PostgreSQL & SQLite",
-      "Cloudinary",
-      "Vercel & Render",
-      "Wasmer Edge (WASI)",
-      "DigitalOcean & Coolify VPS",
-      "Pest & PHPUnit",
-      "JSON-LD Schema & Sitemaps",
+      "Cryptographic Payment Safety",
+      "Abuse & Spam Protection",
+      "Zero-Loss Search Migrations",
+      "Local & Regional Search Visibility",
+      "Fast Global Edge Delivery",
+      "Automated Quality Testing",
+      "Scalable Data Architecture",
+      "Zero-Downtime Releases",
     ],
   },
 ];
@@ -514,37 +511,37 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const SERVICE_PILLARS: ServicePillar[] = [
   {
     number: "01",
-    title: "Full-Stack Web Apps & SaaS",
+    title: "Custom Web Platforms & Portals",
     description:
-      "Production Next.js 16, React 19, and Laravel 13 platforms architected for speed, clean maintainability, and measurable business growth.",
-    deliverables: ["Custom Dashboards & Portals", "Server Actions & REST APIs", "RBAC & Multi-Tenant Architecture"],
+      "Fast, tailor-made business websites, client portals, and operations consoles built for visual polish, smooth motion, and measurable growth.",
+    deliverables: ["Custom Dashboards & Portals", "Responsive Dark & Light Design", "Multi-Role Staff Access"],
     accentFrom: "#4F46E5",
     accentTo: "#1FB5FF",
   },
   {
     number: "02",
-    title: "Multi-Gateway Payments & Commerce",
+    title: "Global Payments & E-Commerce",
     description:
-      "Tamper-proof server-side checkout pipelines across Stripe, PayPal, PixelPay 3DS, and localized bank/COD workflows with cryptographic HMAC verification.",
-    deliverables: ["Idempotent Webhook Handling", "3D Secure & Card Holds", "Admin Order Verification"],
+      "Conversion-optimized storefronts and multi-provider checkout flows with tamper-proof pricing, flexible pay-later holds, and bank/COD support.",
+    deliverables: ["Multi-Provider Checkout", "Duplicate-Charge Protection", "Order Verification Consoles"],
     accentFrom: "#8B5CFF",
     accentTo: "#EC4899",
   },
   {
     number: "03",
-    title: "Real-Time Systems, AI & 3D Web",
+    title: "Real-Time Apps, AI & 3D Web",
     description:
-      "Interactive experiences powered by Socket.io live rooms, Google Gemini AI assistants, WebRTC/OCR scanners, and GSAP + Three.js motion design.",
-    deliverables: ["Live Auctions & WebSockets", "AI Chat & Voice Assistants", "Interactive 3D Showcases"],
+      "Interactive digital experiences featuring live bidding rooms, conversational AI voice assistants, browser document scanners, and 3D product showcases.",
+    deliverables: ["Live Auctions & Real-Time Updates", "AI Chat & Voice Assistants", "Interactive 3D Showcases"],
     accentFrom: "#1FB5FF",
     accentTo: "#10B981",
   },
   {
     number: "04",
-    title: "Technical SEO & Cloud Deployment",
+    title: "Search Visibility & Cloud Launch",
     description:
-      "Zero-equity-loss site migrations, Schema.org JSON-LD graphs, edge deployments on Vercel/Wasmer/VPS, and automated Pest/PHPUnit test suites.",
-    deliverables: ["301 Redirect Migrations", "JSON-LD & Dynamic Sitemaps", "90+ Lighthouse Performance"],
+      "Search-safe website migrations that preserve existing Google rankings, rich local visibility, speed optimization, and dependable global hosting.",
+    deliverables: ["Zero-Loss Link Migrations", "Local & Global Search Setup", "Verified Fast Load Speeds"],
     accentFrom: "#F59E0B",
     accentTo: "#EF4444",
   },
@@ -554,31 +551,31 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
     title: "Share Your Idea",
-    description: "Tell me your goals, target users, and timeline through the contact form or a quick discovery call.",
+    description: "Tell me your goals, target audience, and timeline through the inquiry form or a quick call.",
     badge: "Same day",
   },
   {
     step: "02",
-    title: "Architecture & Scope",
-    description: "Receive a clear technical blueprint, tech stack recommendation, milestones, and fixed estimate.",
+    title: "Plan & Written Scope",
+    description: "Receive a clear project blueprint, timeline milestones, and a transparent written estimate.",
     badge: "Within 24 hours",
   },
   {
     step: "03",
     title: "Design & Foundation",
-    description: "Lock in the design system, data models, security rules, and responsive component architecture.",
+    description: "Lock in the visual identity, user journeys, security safeguards, and responsive layout.",
     badge: "Days 1–3",
   },
   {
     step: "04",
-    title: "Build & Ship Weekly",
-    description: "Follow live preview deployments with clean Git commits, automated tests, and transparent updates.",
+    title: "Build & Preview Weekly",
+    description: "Review live preview links every week with transparent progress and room for refinement.",
     badge: "Weekly previews",
   },
   {
     step: "05",
     title: "Audit, Launch & Handover",
-    description: "Run security headers, Lighthouse, SEO schema, and payment checks before smooth production handover.",
+    description: "Complete thorough speed, security, checkout, and search checks before smooth live launch.",
     badge: "Production ready",
   },
 ];
@@ -592,34 +589,34 @@ export const RECOGNITIONS: RecognitionItem[] = [
     date: "2026 — Present",
     accent: "#1FB5FF",
     summary:
-      "Selected as Islamia College University, Peshawar (ICP) Team Lead and featured on the SafeX Skilled Students directory for collaborative full-stack leadership and peer code reviews.",
+      "Selected as Islamia College University, Peshawar (ICP) Team Lead and featured on the SafeX Skilled Students directory for team leadership and collaborative software delivery.",
     fullText:
-      "Recognized and featured as a Skilled Student representing Islamia College University, Peshawar (ICP) on SafeX Solution's official Skilled Students directory. Leads the ICP student engineering team in collaborative full-stack builds, structured peer code reviews, and industry-ready technical skill development.",
+      "Recognized and featured as a Skilled Student representing Islamia College University, Peshawar (ICP) on SafeX Solution's official Skilled Students directory. Leads the ICP student engineering team in collaborative builds, structured quality reviews, and practical industry skill development.",
     link: "https://safexsolutions.com/skilled-students",
   },
   {
     id: "navttc-grade-a",
     badge: "Grade A+ Distinction",
-    title: "NAVTTC JavaScript Full-Stack (MERN/MEAN)",
-    organization: "Government of Pakistan PMYSDP · EncoderBytes Pvt. Ltd.",
+    title: "National Software Engineering Distinction",
+    organization: "Government of Pakistan Program · EncoderBytes Pvt. Ltd.",
     date: "Feb 2026 — May 2026",
     accent: "#4F46E5",
     summary:
-      "Graduated with Grade A+ in the intensive MERN/MEAN full-stack engineering program, shipping the production-hardened FINDiT capstone platform under senior mentorship.",
+      "Graduated with a top Grade A+ distinction in an intensive national software engineering program, delivering the security-hardened FINDiT capstone platform.",
     fullText:
-      "Completed the Government of Pakistan NAVTTC (PMYSDP Batch III) JavaScript Full-Stack (MERN/MEAN) program at EncoderBytes Pvt. Ltd. with a top Grade A+ distinction. Engineered the FINDiT capstone featuring Cloudinary uploads, full-text MongoDB indexing, computed trust scores, Helmet hardening, rate limiting, and JWT rotation.",
+      "Completed an intensive Government of Pakistan national software engineering program at EncoderBytes Pvt. Ltd. with a top Grade A+ distinction. Delivered the FINDiT community recovery platform featuring instant photo uploads, smart search, automated user trust scores, and comprehensive abuse protection.",
   },
   {
     id: "aadil-digital-apex",
     badge: "Production Delivery",
-    title: "Multi-Gateway Commerce & Enterprise Delivery",
+    title: "Global Commerce & Client Platform Delivery",
     organization: "Aadil Digital Apex",
     date: "2026 — Present",
     accent: "#10B981",
     summary:
-      "Trusted to architect high-stakes payment checkouts (PixelPay 3DS, PayPal v2, Stripe) with cryptographic HMAC verification, 80+ SEO redirects, and Laravel 13 storefronts.",
+      "Trusted to lead high-stakes multi-provider payment checkouts, 80+ search-safe link migrations, luxury retail storefronts, and back-office operations consoles.",
     fullText:
-      "Serving as Full-Stack Software Engineer at Aadil Digital Apex (Remote), delivering end-to-end production platforms including ATV Roatan (3-gateway HMAC-verified travel booking + 12-module CMS) and Khadija Boutique (localized e-commerce storefront, IBFT receipt verification, and Laravel 13 backend).",
+      "Serving as Software Engineer at Aadil Digital Apex (Remote), delivering complete production platforms including ATV Roatan (3-provider tamper-proof travel checkout + 12-module operations panel) and Khadija Boutique (localized luxury storefront and order verification console).",
   },
 ];
 
@@ -629,7 +626,7 @@ export const EDUCATION = [
     institution: "Islamia College University, Peshawar (ICP)",
     period: "Expected 2027",
     details:
-      "Relevant Coursework: Object-Oriented Programming, Software Engineering, Database Systems, Data Structures & Algorithms, Software Quality Assurance, Computer Networks, Compiler Construction, Assembly Language.",
+      "Core focus in Software Engineering, Systems Design, Database Architecture, Algorithms, Software Quality Assurance, and Computer Networks.",
   },
   {
     degree: "FSc Pre-Engineering",
@@ -641,15 +638,204 @@ export const EDUCATION = [
     degree: "Diploma in Information Technology (DIT)",
     institution: "TTB Kohat",
     period: "2021 — 2022",
-    details: "Core computing, networking, database fundamentals, and web technologies.",
+    details: "Core computing, networking, information management, and web foundations.",
   },
 ];
 
 export const CERTIFICATIONS = [
-  { title: "JavaScript Full-Stack (MERN/MEAN) — Grade A+", issuer: "NAVTTC · EncoderBytes Pvt. Ltd.", year: "2026" },
+  { title: "National Software Engineering Program — Grade A+", issuer: "Government of Pakistan · EncoderBytes Pvt. Ltd.", year: "2026" },
   { title: "Featured Skilled Student & Team Lead (ICP)", issuer: "SafeX Solution", year: "2026" },
-  { title: "Meta Front-End Developer Certificate", issuer: "Coursera", year: "Completed" },
-  { title: "Web Developer Certificate", issuer: "SMIT", year: "Completed" },
-  { title: "Full-Stack Developer Internship Certificate", issuer: "Code Alpha", year: "Apr 2026" },
+  { title: "Front-End Development Professional Certificate", issuer: "Coursera", year: "Completed" },
+  { title: "Web Development Certificate", issuer: "SMIT", year: "Completed" },
+  { title: "Software Engineering Internship Certificate", issuer: "Code Alpha", year: "Apr 2026" },
   { title: "Diploma in Information Technology (DIT)", issuer: "TTB Kohat", year: "2021 — 2022" },
+];
+
+export const ENGAGEMENT_PACKAGES: EngagementPackage[] = [
+  {
+    name: "Launch-Ready Brand Platform",
+    badge: "Fast Delivery",
+    timeline: "1 – 2 Weeks",
+    idealFor: "Startups, agencies, and businesses needing a high-converting website with refined motion and strong search visibility.",
+    deliverables: [
+      "Bespoke responsive brand design (Dark + Light modes)",
+      "Fluid scroll choreography & interactive visual moments",
+      "Search visibility setup, clean sitemaps & rich social previews",
+      "Spam-protected inquiry & call booking forms with email alerts",
+      "Fast global hosting launch with built-in security safeguards",
+    ],
+  },
+  {
+    name: "Complete Commerce & Business Portal",
+    badge: "Most Requested",
+    timeline: "3 – 6 Weeks",
+    idealFor: "Businesses launching revenue-generating booking portals, e-commerce stores, or real-time customer marketplaces.",
+    featured: true,
+    deliverables: [
+      "Complete customer-facing platform + secure backend architecture",
+      "Multi-provider global checkout, bank verification & Cash on Delivery",
+      "Tamper-proof pricing, fraud verification & multi-role access control",
+      "Staff operations console, financial analytics & automated quality checks",
+      "Search-safe link migration & complete ownership handover",
+    ],
+  },
+  {
+    name: "Dedicated Engineering Partner",
+    badge: "Monthly / Remote Role",
+    timeline: "Ongoing Collaboration",
+    idealFor: "Growing companies seeking a dependable remote engineer to ship features, integrations, and performance gains weekly.",
+    deliverables: [
+      "Direct sprint collaboration, quality reviews & architecture guidance",
+      "Custom booking, payment, AI assistant & live real-time integrations",
+      "Speed optimization, reliability hardening & automated verification",
+      "Transparent weekly demos & direct remote communication",
+    ],
+  },
+];
+
+export const SERVICE_FAQS: FaqItem[] = [
+  {
+    question: "How quickly can we start, and how do estimates work?",
+    answer:
+      "After you share your goals or book a 30-minute discovery call, I reply within one working day with a clear written scope, milestone schedule, and transparent price range before any work begins.",
+  },
+  {
+    question: "Can you integrate multiple international and local payment options securely?",
+    answer:
+      "Yes. I have delivered live checkouts combining multiple international card and wallet providers alongside local bank transfer verification and Cash on Delivery — all backed by tamper-proof server-side pricing and duplicate-charge protection.",
+  },
+  {
+    question: "Do you handle both visual design/motion and complete backend systems?",
+    answer:
+      "Yes — end to end. From bespoke visual interfaces, smooth animations, and interactive 3D showcases to secure databases, payment logic, email automation, and global launch.",
+  },
+  {
+    question: "How do you protect existing Google rankings during a website redesign?",
+    answer:
+      "I map every existing indexed page to permanent redirects (preserving 80+ legacy links on a recent live travel commerce migration), verify page metadata, and structure business search profiles so zero organic traffic is lost.",
+  },
+  {
+    question: "Will I own 100% of my website, content, and hosting accounts?",
+    answer:
+      "Always. Every milestone is delivered transparently with clear documentation and complete ownership of your source files, domain, and hosting accounts.",
+  },
+  {
+    question: "Are you available for remote full-time roles as well as client projects?",
+    answer:
+      "Yes! I work remotely from Pakistan (PKT, UTC+5) with comfortable overlap for UK, EU, US, and Middle East teams, and I welcome both client projects and high-impact remote engineering roles.",
+  },
+];
+
+export const SKILL_PROFICIENCIES: CapabilityBar[] = [
+  { name: "Custom Web Platforms & Editorial UI", category: "Experience", level: 96, note: "Responsive layouts, speed & visual polish" },
+  { name: "Interactive Motion & 3D Web Experiences", category: "Motion", level: 93, note: "Smooth scrolling, particles & live 3D showcases" },
+  { name: "Multi-Gateway Checkout & E-Commerce", category: "Commerce", level: 95, note: "Tamper-proof pricing, cards, wallets & COD" },
+  { name: "Real-Time Marketplaces & Booking Portals", category: "Systems", level: 93, note: "Live bidding, seat maps & instant ticketing" },
+  { name: "AI Assistants & Smart Automation", category: "AI", level: 90, note: "Chat/voice agents & camera document scanning" },
+  { name: "Security, Fraud Prevention & Quality Assurance", category: "Security", level: 94, note: "Verified payments, access control & testing" },
+  { name: "Search Visibility & Zero-Loss Migrations", category: "Growth", level: 92, note: "Regional rankings, speed & link preservation" },
+  { name: "Remote Leadership & End-to-End Delivery", category: "Delivery", level: 95, note: "Weekly demos, clear scope & reliable launches" },
+];
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "tamper-proof-multi-gateway-payments",
+    title: "Designing Tamper-Proof Multi-Provider Checkouts Without Lost Orders",
+    category: "Payments & Security",
+    date: "March 2026",
+    readTime: "5 min read",
+    accentFrom: "#4F46E5",
+    accentTo: "#1FB5FF",
+    excerpt:
+      "Practical lessons from unifying three global payment providers in a live travel commerce platform while preventing price tampering, fraud, and duplicate bookings.",
+    tags: ["Global Checkout", "Fraud Safety", "Travel Commerce", "Reliability"],
+    sections: [
+      {
+        heading: "Why Browser-Calculated Totals Put Revenue at Risk",
+        paragraphs: [
+          "In live travel and retail businesses, trusting checkout totals sent from a visitor's browser opens the door to silent price manipulation. Every discount, add-on, tax rule, and gift card deduction must be calculated and verified strictly on the business side.",
+          "While building ATV Roatan's multi-provider booking platform, moving every pricing rule — including Pay Now savings and Reserve Now, Pay Later holds — into one unified verification engine completely eliminated checkout mismatches.",
+        ],
+      },
+      {
+        heading: "Cryptographic Verification & Duplicate-Charge Protection",
+        paragraphs: [
+          "Payment providers frequently resend confirmation notices when internet connections flicker. Without unique transaction tracking, a single customer payment can accidentally trigger duplicate bookings or double emails.",
+          "Pairing strict cryptographic proof verification with single-use transaction records guarantees every valid order is confirmed once, accurately, and automatically — even during peak booking hours.",
+        ],
+        takeawayTitle: "Core Revenue-Protection Principles",
+        takeawayPoints: [
+          "Calculate all final prices, discounts, and gift-card balances exclusively on protected business servers.",
+          "Verify every payment confirmation cryptographically before issuing tickets or order receipts.",
+          "Track each payment reference uniquely so retries never create duplicate bookings.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "instant-browser-passport-scanning",
+    title: "Eliminating Manual Data Entry with Instant Camera Passport Scanning",
+    category: "AI & Smart Automation",
+    date: "April 2026",
+    readTime: "4 min read",
+    accentFrom: "#10B981",
+    accentTo: "#1FB5FF",
+    excerpt:
+      "How AeroDesk lets travel agents scan international passports right inside their browser to auto-fill traveler profiles across 60+ countries — without uploading passport photos.",
+    tags: ["Travel Operations", "Smart Scanning", "Privacy First", "Automation"],
+    sections: [
+      {
+        heading: "The Daily Bottleneck at Busy Travel Desks",
+        paragraphs: [
+          "Travel agents issuing international flight tickets spend valuable minutes manually typing passenger names, passport numbers, nationality codes, and expiry dates — where a single mistyped letter can cause boarding issues.",
+          "For AeroDesk, we built a live camera scanner that reads standard international passport zones directly on the agent's device, keeping sensitive traveler identity images completely private.",
+        ],
+      },
+      {
+        heading: "Automatic Error Checking Across 60+ Countries",
+        paragraphs: [
+          "By guiding the camera toward the structured bottom lines of a passport and validating built-in mathematical check digits automatically, the system catches misread characters immediately and fills the traveler profile cleanly in seconds.",
+        ],
+        takeawayTitle: "Measured Business Impact",
+        takeawayPoints: [
+          "Cuts passenger profile entry from minutes down to a few seconds.",
+          "Zero passport photos ever leave the agent's browser, preserving strict traveler privacy.",
+          "Built-in digit validation eliminates costly airline name and passport typos.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "zero-loss-website-redesign-migrations",
+    title: "Upgrading a Live Website Without Losing Hard-Earned Google Rankings",
+    category: "Growth & Search Visibility",
+    date: "May 2026",
+    readTime: "4 min read",
+    accentFrom: "#8B5CFF",
+    accentTo: "#EC4899",
+    excerpt:
+      "A practical business checklist from preserving 80+ legacy web links and boosting local search visibility during production redesigns.",
+    tags: ["Search Visibility", "Website Redesign", "Performance", "Local Growth"],
+    sections: [
+      {
+        heading: "Why Beautiful Redesigns Sometimes Lose Traffic Overnight",
+        paragraphs: [
+          "Many businesses launch a sleek new website only to watch organic visitors drop weeks later because older web addresses suddenly lead to broken pages.",
+          "Before launching a redesign — such as preserving 80+ legacy links for a live travel site or building regional service pages for a UK property firm — every existing indexed address should be mapped cleanly to its new destination.",
+        ],
+      },
+      {
+        heading: "Speed, Structure & Local Clarity",
+        paragraphs: [
+          "Combining permanent link forwarding with ultra-fast pre-rendered pages, clear regional case studies, and structured business profile details tells search engines exactly what you offer and where you serve — turning a redesign into an immediate growth catalyst.",
+        ],
+        takeawayTitle: "Pre-Launch Search Safety Checklist",
+        takeawayPoints: [
+          "Audit and permanently forward every existing indexed link before switching domains.",
+          "Create dedicated pages for each core service and target region.",
+          "Keep page loads snappy on mobile devices to maximize visitor retention and inquiries.",
+        ],
+      },
+    ],
+  },
 ];

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Cpu } from "lucide-react";
-import { GitHubIcon } from "@/components/portfolio/GitHubIcon";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
 
 export function generateStaticParams() {
@@ -45,7 +44,6 @@ export default async function ProjectDetailPage({
         Back to all projects
       </Link>
 
-      {/* Editorial Hero Card */}
       <header
         className="rounded-3xl p-8 sm:p-12 border border-[var(--outline)] relative overflow-hidden space-y-6"
         style={{
@@ -56,7 +54,9 @@ export default async function ProjectDetailPage({
           <span className="font-tech text-xs uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-[var(--surface)]/85 border border-[var(--outline)] text-[var(--primary)]">
             {project.category} · {project.year}
           </span>
-          <span className="font-tech text-xs text-[#10B981]">{project.impactMetric}</span>
+          <span className="font-tech text-xs font-semibold text-[var(--emerald)]">
+            {project.impactMetric}
+          </span>
         </div>
 
         <div className="space-y-3">
@@ -70,31 +70,20 @@ export default async function ProjectDetailPage({
         </div>
 
         <div className="flex flex-wrap gap-2 pt-2">
-          {project.stack.map((tech) => (
+          {project.capabilities.map((cap) => (
             <span
-              key={tech}
+              key={cap}
               className="font-tech text-xs px-3 py-1.5 rounded-full bg-[var(--surface)]/90 border border-[var(--outline)] text-[var(--ink)]"
             >
-              {tech}
+              {cap}
             </span>
           ))}
         </div>
 
         <div className="flex flex-wrap gap-3 pt-2">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold transition-colors"
-            >
-              <GitHubIcon className="w-4 h-4" />
-              View GitHub Profile
-            </a>
-          )}
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[var(--outline)] bg-[var(--surface)] text-xs font-bold text-[var(--ink)] hover:border-[var(--primary)]"
+            className="btn-sheen inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold"
           >
             Build Something Similar
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -102,7 +91,6 @@ export default async function ProjectDetailPage({
         </div>
       </header>
 
-      {/* Overview & Engineering Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <section className="lg:col-span-7 space-y-6">
           <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
@@ -116,12 +104,12 @@ export default async function ProjectDetailPage({
 
           <div className="surface-card rounded-2xl p-6 sm:p-8 space-y-4">
             <h2 className="font-editorial text-3xl font-semibold text-[var(--ink)]">
-              Key Engineering Deliverables
+              Key Deliverables
             </h2>
             <ul className="space-y-3.5">
               {project.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-[var(--ink-muted)]">
-                  <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-1" />
+                  <CheckCircle2 className="w-4 h-4 text-[var(--emerald)] shrink-0 mt-1" />
                   <span className="leading-relaxed">{item}</span>
                 </li>
               ))}
@@ -132,11 +120,11 @@ export default async function ProjectDetailPage({
         <aside className="lg:col-span-5 space-y-6">
           <div className="glass rounded-2xl p-6 space-y-4">
             <div className="inline-flex items-center gap-2 font-tech text-xs uppercase tracking-widest text-[var(--cyan)]">
-              <Cpu className="w-4 h-4" />
-              Architecture &amp; Reliability Notes
+              <Sparkles className="w-4 h-4" />
+              Business Impact &amp; Reliability
             </div>
             <ul className="space-y-3 text-sm text-[var(--ink-muted)] leading-relaxed">
-              {project.architecture.map((note) => (
+              {project.outcomes.map((note) => (
                 <li
                   key={note}
                   className="p-3.5 rounded-xl bg-[var(--surface)] border border-[var(--outline)]"
