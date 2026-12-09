@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Lato, Red_Hat_Mono, Yrsa } from "next/font/google";
 import "./globals.css";
 import { PROFILE } from "@/data/portfolio";
+import { getSiteUrl } from "@/lib/site-url";
 import { ThemeProvider } from "@/components/portfolio/ThemeProvider";
 import { SplashScreen } from "@/components/portfolio/SplashScreen";
 import { SmoothScrollProvider } from "@/components/portfolio/SmoothScrollProvider";
@@ -29,7 +30,7 @@ const redHatMono = Red_Hat_Mono({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://muhammadqasim.dev";
+const SITE_URL = getSiteUrl();
 
 export const viewport: Viewport = {
   themeColor: [
@@ -40,6 +41,12 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "./",
+  },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   title: {
     default: `${PROFILE.name} — ${PROFILE.role}`,
     template: `%s | ${PROFILE.name}`,
